@@ -1,7 +1,7 @@
 {
  "monthLabel": "November 2026 — live from your SECU checking feed",
- "monthFraction": 0.9,
- "updatedLabel": "Updated Fri Nov 27, 12:23 PM · posted + pending from SECU checking",
+ "monthFraction": 0.933,
+ "updatedLabel": "Updated Sat Nov 28, 12:23 PM · posted + pending from SECU checking",
  "sweep": {
   "medical": 250,
   "sinking": 250,
@@ -12,10 +12,16 @@
    "name": "Groceries",
    "icon": "🛒",
    "cap": 2300,
-   "spent": 2081.84,
-   "pendingSpent": 26.64,
+   "spent": 2114.19,
+   "pendingSpent": 58.99,
    "note": "Aldi-first; Food Lion list-only fill-ins",
    "charges": [
+    {
+     "d": "2026-11-27",
+     "n": "Food Lion",
+     "a": 32.35,
+     "p": 1
+    },
     {
      "d": "2026-11-25",
      "n": "Food Lion",
@@ -208,10 +214,16 @@
    "name": "Fast Food",
    "icon": "🍔",
    "cap": 600,
-   "spent": 380.8,
-   "pendingSpent": 42.05,
+   "spent": 391.93,
+   "pendingSpent": 53.18,
    "note": "One planned family night a week + emergencies (incl. coffee)",
    "charges": [
+    {
+     "d": "2026-11-27",
+     "n": "Chick-fil-A",
+     "a": 11.13,
+     "p": 1
+    },
     {
      "d": "2026-11-26",
      "n": "McDonald's",
@@ -578,9 +590,21 @@
  "trackers": [
   {
    "name": "Entertainment (no cap set)",
-   "val": "$216",
+   "val": "$241",
    "note": "This month, from the bank feed",
    "charges": [
+    {
+     "d": "2026-11-27",
+     "n": "Gofantix",
+     "a": 15.7,
+     "p": 1
+    },
+    {
+     "d": "2026-11-27",
+     "n": "Apple",
+     "a": 9.99,
+     "p": 1
+    },
     {
      "d": "2026-11-25",
      "n": "Netflix",

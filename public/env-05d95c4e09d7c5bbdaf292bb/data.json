@@ -1,7 +1,7 @@
 {
  "monthLabel": "November 2026 — live from your SECU checking feed",
- "monthFraction": 0.933,
- "updatedLabel": "Updated Sat Nov 28, 12:23 PM · posted + pending from SECU checking",
+ "monthFraction": 0.967,
+ "updatedLabel": "Updated Sun Nov 29, 12:23 PM · posted + pending from SECU checking",
  "sweep": {
   "medical": 250,
   "sinking": 250,
@@ -12,10 +12,16 @@
    "name": "Groceries",
    "icon": "🛒",
    "cap": 2300,
-   "spent": 2114.19,
-   "pendingSpent": 58.99,
+   "spent": 2120.84,
+   "pendingSpent": 65.64,
    "note": "Aldi-first; Food Lion list-only fill-ins",
    "charges": [
+    {
+     "d": "2026-11-28",
+     "n": "Food Lion",
+     "a": 6.65,
+     "p": 1
+    },
     {
      "d": "2026-11-27",
      "n": "Food Lion",
@@ -380,10 +386,16 @@
    "name": "Restaurants",
    "icon": "🍽️",
    "cap": 200,
-   "spent": 306.36,
-   "pendingSpent": 139.89,
+   "spent": 363.19,
+   "pendingSpent": 196.72,
    "note": "Real sit-down meals — protected from fast-food creep",
    "charges": [
+    {
+     "d": "2026-11-28",
+     "n": "Due Amici Pizza",
+     "a": 56.83,
+     "p": 1
+    },
     {
      "d": "2026-11-26",
      "n": "Cracker Barrel",
@@ -444,10 +456,16 @@
    "name": "Gas Station Runs",
    "icon": "⛽",
    "cap": 100,
-   "spent": 64.01,
-   "pendingSpent": 0,
+   "spent": 75.68,
+   "pendingSpent": 11.67,
    "note": "Water & snacks from home instead",
    "charges": [
+    {
+     "d": "2026-11-28",
+     "n": "Shell",
+     "a": 11.67,
+     "p": 1
+    },
     {
      "d": "2026-11-16",
      "n": "QuikTrip",

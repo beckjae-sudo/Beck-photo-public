@@ -1,7 +1,7 @@
 {
  "monthLabel": "December 2026 — live from your SECU checking feed",
- "monthFraction": 0.161,
- "updatedLabel": "Updated Sat Dec 05, 12:23 PM · posted + pending from SECU checking",
+ "monthFraction": 0.194,
+ "updatedLabel": "Updated Sun Dec 06, 12:23 PM · posted + pending from SECU checking",
  "sweep": {
   "medical": 250,
   "sinking": 250,
@@ -12,10 +12,34 @@
    "name": "Groceries",
    "icon": "🛒",
    "cap": 2300,
-   "spent": 372.96,
-   "pendingSpent": 0,
+   "spent": 744.24,
+   "pendingSpent": 371.28,
    "note": "Aldi-first; Food Lion list-only fill-ins",
    "charges": [
+    {
+     "d": "2026-12-05",
+     "n": "Walmart",
+     "a": 268.82,
+     "p": 1
+    },
+    {
+     "d": "2026-12-05",
+     "n": "Target",
+     "a": 60.1,
+     "p": 1
+    },
+    {
+     "d": "2026-12-05",
+     "n": "Publix",
+     "a": 36.95,
+     "p": 1
+    },
+    {
+     "d": "2026-12-05",
+     "n": "Target",
+     "a": 5.41,
+     "p": 1
+    },
     {
      "d": "2026-12-02",
      "n": "Food Lion",
@@ -46,10 +70,16 @@
    "name": "Fast Food",
    "icon": "🍔",
    "cap": 600,
-   "spent": 75.14,
-   "pendingSpent": 33.84,
+   "spent": 87.02,
+   "pendingSpent": 45.72,
    "note": "One planned family night a week + emergencies (incl. coffee)",
    "charges": [
+    {
+     "d": "2026-12-05",
+     "n": "Chick-fil-A",
+     "a": 11.88,
+     "p": 1
+    },
     {
      "d": "2026-12-04",
      "n": "Jet's Pizza",

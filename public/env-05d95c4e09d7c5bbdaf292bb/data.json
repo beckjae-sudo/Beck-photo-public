@@ -1,7 +1,7 @@
 {
  "monthLabel": "December 2026 — live from your SECU checking feed",
- "monthFraction": 0.194,
- "updatedLabel": "Updated Sun Dec 06, 12:23 PM · posted + pending from SECU checking",
+ "monthFraction": 0.226,
+ "updatedLabel": "Updated Mon Dec 07, 12:23 PM · posted + pending from SECU checking",
  "sweep": {
   "medical": 250,
   "sinking": 250,
@@ -12,10 +12,16 @@
    "name": "Groceries",
    "icon": "🛒",
    "cap": 2300,
-   "spent": 744.24,
-   "pendingSpent": 371.28,
+   "spent": 888.44,
+   "pendingSpent": 515.48,
    "note": "Aldi-first; Food Lion list-only fill-ins",
    "charges": [
+    {
+     "d": "2026-12-06",
+     "n": "Target",
+     "a": 144.2,
+     "p": 1
+    },
     {
      "d": "2026-12-05",
      "n": "Walmart",
@@ -122,10 +128,17 @@
    "name": "Restaurants",
    "icon": "🍽️",
    "cap": 200,
-   "spent": 0,
-   "pendingSpent": 0,
+   "spent": 40.15,
+   "pendingSpent": 40.15,
    "note": "Real sit-down meals — protected from fast-food creep",
-   "charges": []
+   "charges": [
+    {
+     "d": "2026-12-06",
+     "n": "Texas Roadhouse",
+     "a": 40.15,
+     "p": 1
+    }
+   ]
   },
   {
    "name": "Gas Station Runs",
@@ -188,9 +201,16 @@
   },
   {
    "name": "Gas & Fuel",
-   "val": "$0",
+   "val": "$31",
    "note": "This month, from the bank feed",
-   "charges": []
+   "charges": [
+    {
+     "d": "2026-12-06",
+     "n": "Circle K",
+     "a": 30.85,
+     "p": 1
+    }
+   ]
   }
  ]
 }

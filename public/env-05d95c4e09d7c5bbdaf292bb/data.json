@@ -1,7 +1,7 @@
 {
  "monthLabel": "December 2026 — live from your SECU checking feed",
- "monthFraction": 0.226,
- "updatedLabel": "Updated Mon Dec 07, 12:23 PM · posted + pending from SECU checking",
+ "monthFraction": 0.258,
+ "updatedLabel": "Updated Tue Dec 08, 12:23 PM · posted + pending from SECU checking",
  "sweep": {
   "medical": 250,
   "sinking": 250,
@@ -12,22 +12,10 @@
    "name": "Groceries",
    "icon": "🛒",
    "cap": 2300,
-   "spent": 888.44,
-   "pendingSpent": 515.48,
+   "spent": 475.42,
+   "pendingSpent": 102.46,
    "note": "Aldi-first; Food Lion list-only fill-ins",
    "charges": [
-    {
-     "d": "2026-12-06",
-     "n": "Target",
-     "a": 144.2,
-     "p": 1
-    },
-    {
-     "d": "2026-12-05",
-     "n": "Walmart",
-     "a": 268.82,
-     "p": 1
-    },
     {
      "d": "2026-12-05",
      "n": "Target",
@@ -144,17 +132,10 @@
    "name": "Gas Station Runs",
    "icon": "⛽",
    "cap": 100,
-   "spent": 19.64,
-   "pendingSpent": 19.64,
+   "spent": 0,
+   "pendingSpent": 0,
    "note": "Water & snacks from home instead",
-   "charges": [
-    {
-     "d": "2026-12-04",
-     "n": "BP",
-     "a": 19.64,
-     "p": 1
-    }
-   ]
+   "charges": []
   },
   {
    "name": "Blow Money — Jae & Jennifer",
@@ -188,9 +169,15 @@
  "trackers": [
   {
    "name": "Entertainment (no cap set)",
-   "val": "$5",
+   "val": "$543",
    "note": "This month, from the bank feed",
    "charges": [
+    {
+     "d": "2026-12-08",
+     "n": "Johnso",
+     "a": 537.68,
+     "p": 1
+    },
     {
      "d": "2026-12-01",
      "n": "Hulu",
@@ -201,16 +188,9 @@
   },
   {
    "name": "Gas & Fuel",
-   "val": "$31",
+   "val": "$0",
    "note": "This month, from the bank feed",
-   "charges": [
-    {
-     "d": "2026-12-06",
-     "n": "Circle K",
-     "a": 30.85,
-     "p": 1
-    }
-   ]
+   "charges": []
   }
  ]
 }

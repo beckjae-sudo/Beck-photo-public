@@ -1,7 +1,7 @@
 {
  "monthLabel": "December 2026 — live from your SECU checking feed",
- "monthFraction": 0.258,
- "updatedLabel": "Updated Tue Dec 08, 12:23 PM · posted + pending from SECU checking",
+ "monthFraction": 0.29,
+ "updatedLabel": "Updated Wed Dec 09, 12:23 PM · posted + pending from SECU checking",
  "sweep": {
   "medical": 250,
   "sinking": 250,
@@ -12,27 +12,45 @@
    "name": "Groceries",
    "icon": "🛒",
    "cap": 2300,
-   "spent": 475.42,
-   "pendingSpent": 102.46,
+   "spent": 951.42,
+   "pendingSpent": 62.98,
    "note": "Aldi-first; Food Lion list-only fill-ins",
    "charges": [
     {
-     "d": "2026-12-05",
+     "d": "2026-12-08",
+     "n": "Food Lion",
+     "a": 62.98,
+     "p": 1
+    },
+    {
+     "d": "2026-12-07",
+     "n": "Walmart",
+     "a": 268.82,
+     "p": 0
+    },
+    {
+     "d": "2026-12-07",
+     "n": "Target",
+     "a": 144.2,
+     "p": 0
+    },
+    {
+     "d": "2026-12-07",
      "n": "Target",
      "a": 60.1,
-     "p": 1
+     "p": 0
     },
     {
-     "d": "2026-12-05",
+     "d": "2026-12-07",
      "n": "Publix",
      "a": 36.95,
-     "p": 1
+     "p": 0
     },
     {
-     "d": "2026-12-05",
+     "d": "2026-12-07",
      "n": "Target",
      "a": 5.41,
-     "p": 1
+     "p": 0
     },
     {
      "d": "2026-12-02",
@@ -64,39 +82,57 @@
    "name": "Fast Food",
    "icon": "🍔",
    "cap": 600,
-   "spent": 87.02,
-   "pendingSpent": 45.72,
+   "spent": 112.08,
+   "pendingSpent": 8.06,
    "note": "One planned family night a week + emergencies (incl. coffee)",
    "charges": [
     {
-     "d": "2026-12-05",
+     "d": "2026-12-08",
      "n": "Chick-fil-A",
-     "a": 11.88,
+     "a": 8.06,
      "p": 1
     },
     {
-     "d": "2026-12-04",
+     "d": "2026-12-07",
      "n": "Jet's Pizza",
      "a": 25.12,
-     "p": 1
+     "p": 0
+    },
+    {
+     "d": "2026-12-07",
+     "n": "Chick-fil-A",
+     "a": 11.88,
+     "p": 0
+    },
+    {
+     "d": "2026-12-07",
+     "n": "Corvian Athlet",
+     "a": 9,
+     "p": 0
+    },
+    {
+     "d": "2026-12-07",
+     "n": "Corvian Athlet",
+     "a": 8,
+     "p": 0
+    },
+    {
+     "d": "2026-12-07",
+     "n": "Dunkin'",
+     "a": 5.78,
+     "p": 0
+    },
+    {
+     "d": "2026-12-07",
+     "n": "Chick-fil-A",
+     "a": 2.94,
+     "p": 0
     },
     {
      "d": "2026-12-04",
      "n": "Chick-fil-A",
      "a": 11.13,
      "p": 0
-    },
-    {
-     "d": "2026-12-04",
-     "n": "Dunkin'",
-     "a": 5.78,
-     "p": 1
-    },
-    {
-     "d": "2026-12-04",
-     "n": "Chick-fil-A",
-     "a": 2.94,
-     "p": 1
     },
     {
      "d": "2026-12-03",
@@ -117,14 +153,14 @@
    "icon": "🍽️",
    "cap": 200,
    "spent": 40.15,
-   "pendingSpent": 40.15,
+   "pendingSpent": 0,
    "note": "Real sit-down meals — protected from fast-food creep",
    "charges": [
     {
-     "d": "2026-12-06",
+     "d": "2026-12-07",
      "n": "Texas Roadhouse",
      "a": 40.15,
-     "p": 1
+     "p": 0
     }
    ]
   },
@@ -132,10 +168,17 @@
    "name": "Gas Station Runs",
    "icon": "⛽",
    "cap": 100,
-   "spent": 0,
+   "spent": 19.64,
    "pendingSpent": 0,
    "note": "Water & snacks from home instead",
-   "charges": []
+   "charges": [
+    {
+     "d": "2026-12-07",
+     "n": "BP",
+     "a": 19.64,
+     "p": 0
+    }
+   ]
   },
   {
    "name": "Blow Money — Jae & Jennifer",
@@ -169,15 +212,9 @@
  "trackers": [
   {
    "name": "Entertainment (no cap set)",
-   "val": "$543",
+   "val": "$5",
    "note": "This month, from the bank feed",
    "charges": [
-    {
-     "d": "2026-12-08",
-     "n": "Johnso",
-     "a": 537.68,
-     "p": 1
-    },
     {
      "d": "2026-12-01",
      "n": "Hulu",
@@ -188,9 +225,22 @@
   },
   {
    "name": "Gas & Fuel",
-   "val": "$0",
+   "val": "$52",
    "note": "This month, from the bank feed",
-   "charges": []
+   "charges": [
+    {
+     "d": "2026-12-08",
+     "n": "BP",
+     "a": 21.34,
+     "p": 0
+    },
+    {
+     "d": "2026-12-07",
+     "n": "Circle K",
+     "a": 30.85,
+     "p": 0
+    }
+   ]
   }
  ]
 }

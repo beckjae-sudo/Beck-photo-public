@@ -1,7 +1,7 @@
 {
  "monthLabel": "December 2026 — live from your SECU checking feed",
- "monthFraction": 0.323,
- "updatedLabel": "Updated Thu Dec 10, 12:23 PM · posted + pending from SECU checking",
+ "monthFraction": 0.355,
+ "updatedLabel": "Updated Fri Dec 11, 12:23 PM · posted + pending from SECU checking",
  "sweep": {
   "medical": 250,
   "sinking": 250,
@@ -12,21 +12,21 @@
    "name": "Groceries",
    "icon": "🛒",
    "cap": 2300,
-   "spent": 1051.13,
-   "pendingSpent": 162.69,
+   "spent": 987.79,
+   "pendingSpent": 36.37,
    "note": "Aldi-first; Food Lion list-only fill-ins",
    "charges": [
     {
-     "d": "2026-12-09",
-     "n": "Food Lion",
-     "a": 155.92,
+     "d": "2026-12-10",
+     "n": "Target",
+     "a": 36.37,
      "p": 1
     },
     {
      "d": "2026-12-09",
-     "n": "Dollar Tree",
-     "a": 6.77,
-     "p": 1
+     "n": "Food Lion",
+     "a": 62.98,
+     "p": 0
     },
     {
      "d": "2026-12-07",
@@ -88,8 +88,8 @@
    "name": "Fast Food",
    "icon": "🍔",
    "cap": 600,
-   "spent": 143.44,
-   "pendingSpent": 39.42,
+   "spent": 135.38,
+   "pendingSpent": 31.36,
    "note": "One planned family night a week + emergencies (incl. coffee)",
    "charges": [
     {
@@ -102,12 +102,6 @@
      "d": "2026-12-09",
      "n": "Chick-fil-A",
      "a": 14.83,
-     "p": 1
-    },
-    {
-     "d": "2026-12-08",
-     "n": "Chick-fil-A",
-     "a": 8.06,
      "p": 1
     },
     {
@@ -230,9 +224,15 @@
  "trackers": [
   {
    "name": "Entertainment (no cap set)",
-   "val": "$5",
+   "val": "$15",
    "note": "This month, from the bank feed",
    "charges": [
+    {
+     "d": "2026-12-10",
+     "n": "YouTube",
+     "a": 9.73,
+     "p": 1
+    },
     {
      "d": "2026-12-01",
      "n": "Hulu",

@@ -1,7 +1,7 @@
 {
  "monthLabel": "December 2026 — live from your SECU checking feed",
- "monthFraction": 0.355,
- "updatedLabel": "Updated Fri Dec 11, 12:23 PM · posted + pending from SECU checking",
+ "monthFraction": 0.387,
+ "updatedLabel": "Updated Sat Dec 12, 12:23 PM · posted + pending from SECU checking",
  "sweep": {
   "medical": 250,
   "sinking": 250,
@@ -12,15 +12,27 @@
    "name": "Groceries",
    "icon": "🛒",
    "cap": 2300,
-   "spent": 987.79,
+   "spent": 1150.48,
    "pendingSpent": 36.37,
    "note": "Aldi-first; Food Lion list-only fill-ins",
    "charges": [
     {
      "d": "2026-12-10",
+     "n": "Food Lion",
+     "a": 155.92,
+     "p": 0
+    },
+    {
+     "d": "2026-12-10",
      "n": "Target",
      "a": 36.37,
      "p": 1
+    },
+    {
+     "d": "2026-12-10",
+     "n": "Dollar Tree",
+     "a": 6.77,
+     "p": 0
     },
     {
      "d": "2026-12-09",
@@ -88,21 +100,57 @@
    "name": "Fast Food",
    "icon": "🍔",
    "cap": 600,
-   "spent": 135.38,
-   "pendingSpent": 31.36,
+   "spent": 251.0,
+   "pendingSpent": 102.56,
    "note": "One planned family night a week + emergencies (incl. coffee)",
    "charges": [
     {
-     "d": "2026-12-09",
-     "n": "Chick-fil-A",
-     "a": 16.53,
+     "d": "2026-12-11",
+     "n": "Freddy's Frozen Custard & Steakbur",
+     "a": 36.99,
      "p": 1
     },
     {
-     "d": "2026-12-09",
+     "d": "2026-12-11",
+     "n": "Chick-fil-A",
+     "a": 34.68,
+     "p": 1
+    },
+    {
+     "d": "2026-12-11",
+     "n": "Freddy's Frozen Custard & Steakbur",
+     "a": 25.11,
+     "p": 1
+    },
+    {
+     "d": "2026-12-11",
+     "n": "Chick-fil-A",
+     "a": 16.53,
+     "p": 0
+    },
+    {
+     "d": "2026-12-11",
      "n": "Chick-fil-A",
      "a": 14.83,
+     "p": 0
+    },
+    {
+     "d": "2026-12-11",
+     "n": "Dunkin'",
+     "a": 5.78,
      "p": 1
+    },
+    {
+     "d": "2026-12-10",
+     "n": "Chick-fil-A",
+     "a": 8.06,
+     "p": 0
+    },
+    {
+     "d": "2026-12-10",
+     "n": "Corvian Athlet",
+     "a": 5,
+     "p": 0
     },
     {
      "d": "2026-12-07",
@@ -228,10 +276,10 @@
    "note": "This month, from the bank feed",
    "charges": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-11",
      "n": "YouTube",
      "a": 9.73,
-     "p": 1
+     "p": 0
     },
     {
      "d": "2026-12-01",
@@ -243,9 +291,21 @@
   },
   {
    "name": "Gas & Fuel",
-   "val": "$52",
+   "val": "$132",
    "note": "This month, from the bank feed",
    "charges": [
+    {
+     "d": "2026-12-11",
+     "n": "BP",
+     "a": 57.92,
+     "p": 1
+    },
+    {
+     "d": "2026-12-11",
+     "n": "BP",
+     "a": 21.98,
+     "p": 1
+    },
     {
      "d": "2026-12-08",
      "n": "BP",

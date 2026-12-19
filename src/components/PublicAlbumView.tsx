@@ -29,6 +29,7 @@ import {
   UserRound,
   ZoomIn,
   ZoomOut,
+  Info,
 } from "lucide-react";
 import SupportModal, { FundType } from "@/components/SupportModal";
 import ShareSheet from "@/components/ShareSheet";
@@ -98,6 +99,47 @@ function formatDuration(seconds?: number): string {
   return `${mins}:${secs.toString().padStart(2, "0")}`;
 }
 
+/** Rows for the lightbox info/EXIF drawer. Existing photos without EXIF
+ *  still show filename, dimensions and date; GPS is never shown. */
+function photoInfoRows(photo: Photo, albumDate?: string): [string, string][] {
+  const rows: [string, string][] = [];
+  const exif = photo.metadata?.exif || {};
+  const camera = [exif.make, exif.model].filter(Boolean).join(" ").trim();
+  if (camera) rows.push(["Camera", camera]);
+  if (exif.lensModel) rows.push(["Lens", String(exif.lensModel)]);
+  if (exif.focalLength) rows.push(["Focal length", `${Math.round(exif.focalLength)}mm`]);
+  if (exif.aperture) rows.push(["Aperture", `f/${exif.aperture}`]);
+  if (exif.shutterSpeed) {
+    const shutter =
+      exif.shutterSpeed >= 1
+        ? `${exif.shutterSpeed}s`
+        : `1/${Math.round(1 / exif.shutterSpeed)}s`;
+    rows.push(["Shutter", shutter]);
+  }
+  if (exif.iso) rows.push(["ISO", String(Math.round(exif.iso))]);
+  const captured = exif.capturedAt
+    ? new Date(exif.capturedAt)
+    : photo.metadata?.lastModified
+      ? new Date(photo.metadata.lastModified)
+      : null;
+  if (captured && !Number.isNaN(captured.getTime())) {
+    rows.push([
+      exif.capturedAt ? "Captured" : "Date",
+      captured.toLocaleString(undefined, {
+        dateStyle: "medium",
+        ...(exif.capturedAt ? { timeStyle: "short" as const } : {}),
+      }),
+    ]);
+  } else if (displayAlbumDate(albumDate)) {
+    rows.push(["Date", displayAlbumDate(albumDate) as string]);
+  }
+  if (photo.width && photo.height) {
+    rows.push(["Dimensions", `${photo.width} \u00d7 ${photo.height}`]);
+  }
+  if (photo.original_filename) rows.push(["File", photo.original_filename]);
+  return rows;
+}
+
 export default function PublicAlbumView() {
   const params = useParams();
   const searchParams = useSearchParams();
@@ -142,6 +184,7 @@ export default function PublicAlbumView() {
   const backdropOpacity =
     clampBrightness(siteConfig.album_backdrop_brightness, 25) / 100;
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [showPhotoInfo, setShowPhotoInfo] = useState(false);
 
   // Favorites & Selection State
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
@@ -1904,6 +1947,24 @@ export default function PublicAlbumView() {
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
+                    setShowPhotoInfo((v) => !v);
+                  }}
+                  className={`p-2.5 rounded-lg backdrop-blur-md transition cursor-pointer ${
+                    showPhotoInfo
+                      ? "bg-neutral-100 text-black"
+                      : "bg-white/10 hover:bg-white/20 text-neutral-300 hover:text-white"
+                  }`}
+                  title="Photo info"
+                  aria-label="Toggle photo info"
+                  aria-expanded={showPhotoInfo}
+                >
+                  <Info size={16} />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
                     enterFullscreen();
                   }}
                   className="flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-lg shadow-blue-950/40 transition cursor-pointer"
@@ -1948,6 +2009,35 @@ export default function PublicAlbumView() {
                   <X size={18} />
                 </button>
               </div>
+
+              {showPhotoInfo && (
+                <aside
+                  aria-label="Photo information"
+                  className="absolute top-16 right-4 z-50 w-64 max-w-[85vw] rounded-xl border border-white/15 bg-black/80 backdrop-blur-md p-4 text-left"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <h2 className="text-[11px] font-mono font-bold tracking-widest uppercase text-neutral-300 mb-3">
+                    Photo Info
+                  </h2>
+                  <dl className="space-y-2">
+                    {photoInfoRows(selectedPhoto, album?.date).map(
+                      ([label, value]) => (
+                        <div
+                          key={label}
+                          className="flex items-baseline justify-between gap-3"
+                        >
+                          <dt className="text-[11px] font-mono uppercase tracking-wider text-neutral-500 shrink-0">
+                            {label}
+                          </dt>
+                          <dd className="text-xs text-neutral-100 text-right break-all">
+                            {value}
+                          </dd>
+                        </div>
+                      )
+                    )}
+                  </dl>
+                </aside>
+              )}
 
               {/* Phase 1/2: this photo's player tags (chips) + tag controls.
                   Chips show players, never who tagged them (spec §5). AUTO
@@ -2544,6 +2634,7 @@ export default function PublicAlbumView() {
       />
 
       <SupportModal
+        copy={siteConfig}
         isOpen={isSupportOpen}
         onClose={() => setIsSupportOpen(false)}
         defaultFund={supportFund}

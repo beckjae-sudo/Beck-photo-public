@@ -7,6 +7,7 @@ import {
   isAlbumVisible,
   sanitizeRosters,
   sanitizeTeamDescriptions,
+  sanitizeCopyText,
 } from "./types";
 import { validFontKey } from "./fonts";
 
@@ -60,6 +61,15 @@ export async function getPublicSiteConfig(): Promise<PublicSiteConfig> {
       font_ui: validFontKey(raw?.font_ui),
       rosters: sanitizeRosters(raw?.rosters),
       team_descriptions: sanitizeTeamDescriptions(raw?.team_descriptions),
+      splash_archive_label: sanitizeCopyText(raw?.splash_archive_label, DEFAULT_PUBLIC_CONFIG.splash_archive_label, 60),
+      category_overline_sports: sanitizeCopyText(raw?.category_overline_sports, DEFAULT_PUBLIC_CONFIG.category_overline_sports, 60),
+      category_overline_featured: sanitizeCopyText(raw?.category_overline_featured, DEFAULT_PUBLIC_CONFIG.category_overline_featured, 60),
+      about_heading: sanitizeCopyText(raw?.about_heading, DEFAULT_PUBLIC_CONFIG.about_heading, 120),
+      about_body: sanitizeCopyText(raw?.about_body, DEFAULT_PUBLIC_CONFIG.about_body, 4000),
+      support_gear_tagline: sanitizeCopyText(raw?.support_gear_tagline, DEFAULT_PUBLIC_CONFIG.support_gear_tagline, 120),
+      support_gear_description: sanitizeCopyText(raw?.support_gear_description, DEFAULT_PUBLIC_CONFIG.support_gear_description, 400),
+      support_jaden_tagline: sanitizeCopyText(raw?.support_jaden_tagline, DEFAULT_PUBLIC_CONFIG.support_jaden_tagline, 120),
+      support_jaden_description: sanitizeCopyText(raw?.support_jaden_description, DEFAULT_PUBLIC_CONFIG.support_jaden_description, 400),
     };
   } catch {
     return DEFAULT_PUBLIC_CONFIG;

@@ -9,7 +9,7 @@ import {
   DeleteObjectsCommand,
 } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
-import { DEFAULT_PUBLIC_CONFIG, PublicSiteConfig, clampBrightness, sanitizeRosters, sanitizeTeamDescriptions } from "@/lib/types";
+import { DEFAULT_PUBLIC_CONFIG, PublicSiteConfig, clampBrightness, sanitizeRosters, sanitizeTeamDescriptions, sanitizeCopyText } from "@/lib/types";
 import { validFontKey } from "@/lib/fonts";
 import { playerKeyFor, rosterForCategory } from "@/lib/players";
 import {
@@ -131,6 +131,15 @@ function sanitizeConfig(raw: unknown): PublicSiteConfig {
     font_ui: validFontKey(r.font_ui),
     rosters: sanitizeRosters(r.rosters),
     team_descriptions: sanitizeTeamDescriptions(r.team_descriptions),
+    splash_archive_label: sanitizeCopyText(r.splash_archive_label, DEFAULT_PUBLIC_CONFIG.splash_archive_label, 60),
+    category_overline_sports: sanitizeCopyText(r.category_overline_sports, DEFAULT_PUBLIC_CONFIG.category_overline_sports, 60),
+    category_overline_featured: sanitizeCopyText(r.category_overline_featured, DEFAULT_PUBLIC_CONFIG.category_overline_featured, 60),
+    about_heading: sanitizeCopyText(r.about_heading, DEFAULT_PUBLIC_CONFIG.about_heading, 120),
+    about_body: sanitizeCopyText(r.about_body, DEFAULT_PUBLIC_CONFIG.about_body, 4000),
+    support_gear_tagline: sanitizeCopyText(r.support_gear_tagline, DEFAULT_PUBLIC_CONFIG.support_gear_tagline, 120),
+    support_gear_description: sanitizeCopyText(r.support_gear_description, DEFAULT_PUBLIC_CONFIG.support_gear_description, 400),
+    support_jaden_tagline: sanitizeCopyText(r.support_jaden_tagline, DEFAULT_PUBLIC_CONFIG.support_jaden_tagline, 120),
+    support_jaden_description: sanitizeCopyText(r.support_jaden_description, DEFAULT_PUBLIC_CONFIG.support_jaden_description, 400),
   };
 }
 

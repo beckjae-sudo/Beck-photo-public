@@ -1304,6 +1304,47 @@ export default function AdminStudioView() {
               </div>
             </div>
 
+            <div className="space-y-4">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-400">Site Copy</h3>
+              <div className="space-y-3">
+                {[
+                  { key: "splash_archive_label", label: "Splash archive label" },
+                  { key: "category_overline_sports", label: "Category overline (sports)" },
+                  { key: "category_overline_featured", label: "Category overline (More from Beck/Photo)" },
+                  { key: "about_heading", label: "About heading" },
+                  { key: "support_gear_tagline", label: "Gear fund tagline" },
+                  { key: "support_gear_description", label: "Gear fund description" },
+                  { key: "support_jaden_tagline", label: "Student creator fund tagline" },
+                  { key: "support_jaden_description", label: "Student creator fund description" },
+                ].map(({ key, label }) => (
+                  <div key={key}>
+                    <label className="text-xs text-neutral-300 font-semibold block mb-1">{label}</label>
+                    <input
+                      type="text"
+                      value={siteConfig[key as keyof PublicSiteConfig] as string}
+                      onChange={(e) =>
+                        setSiteConfig({ ...siteConfig, [key]: e.target.value })
+                      }
+                      className="w-full px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-lg text-white text-sm focus:outline-none focus:border-neutral-600"
+                    />
+                  </div>
+                ))}
+                <div>
+                  <label className="text-xs text-neutral-300 font-semibold block mb-1">
+                    About body (blank line between paragraphs)
+                  </label>
+                  <textarea
+                    value={siteConfig.about_body}
+                    onChange={(e) =>
+                      setSiteConfig({ ...siteConfig, about_body: e.target.value })
+                    }
+                    rows={10}
+                    className="w-full px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-lg text-white text-sm focus:outline-none focus:border-neutral-600"
+                  />
+                </div>
+              </div>
+            </div>
+
             <div className="space-y-3">
               <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-400">Theme Atmosphere</h3>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">

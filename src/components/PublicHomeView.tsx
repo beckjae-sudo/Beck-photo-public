@@ -222,7 +222,7 @@ export default function PublicHomeView({
           <div className="relative z-10 w-full flex justify-between items-center max-w-7xl mx-auto text-[11px] font-mono tracking-[0.25em] text-neutral-300 uppercase drop-shadow-md">
             <span className="flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
-              ARCHIVE / VOL. 01
+              {config.splash_archive_label}
             </span>
             <span>{albums.length} GALLERIES</span>
           </div>
@@ -567,6 +567,7 @@ export default function PublicHomeView({
         </div>
 
         <SupportModal
+          copy={config}
           isOpen={isSupportOpen}
           onClose={() => setIsSupportOpen(false)}
           defaultFund={supportFund}

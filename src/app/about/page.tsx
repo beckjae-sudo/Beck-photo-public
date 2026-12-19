@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Mail } from "lucide-react";
+import { getPublicSiteConfig } from "@/lib/r2";
+
+export const dynamic = "force-dynamic";
 
 const description =
   "About beck.photos — sideline sports galleries from Huntersville, North Carolina, free for players and families to download and share.";
@@ -23,7 +26,33 @@ export const metadata: Metadata = {
   },
 };
 
-export default function AboutPage() {
+function renderParagraph(text: string, key: number) {
+  const parts = text.split(/(beck\.jae@gmail\.com)/g);
+  return (
+    <p key={key}>
+      {parts.map((part, i) =>
+        part === "beck.jae@gmail.com" ? (
+          <a
+            key={i}
+            href="mailto:beck.jae@gmail.com"
+            className="text-white underline decoration-neutral-500 underline-offset-4 hover:decoration-neutral-100 transition"
+          >
+            {part}
+          </a>
+        ) : (
+          part
+        )
+      )}
+    </p>
+  );
+}
+
+export default async function AboutPage() {
+  const config = await getPublicSiteConfig();
+  const paragraphs = config.about_body
+    .split(/\n\s*\n/)
+    .map((t) => t.trim())
+    .filter(Boolean);
   return (
     <div className="min-h-screen w-full bg-neutral-950 text-neutral-100 select-none">
       <header className="border-b border-neutral-800/60 sticky top-0 z-30 bg-neutral-950/80 backdrop-blur-md">
@@ -52,34 +81,12 @@ export default function AboutPage() {
             ABOUT / CONTACT
           </span>
           <h1 className="text-4xl sm:text-5xl font-black text-white tracking-tight">
-            About beck.photos
+            {config.about_heading}
           </h1>
         </div>
 
         <div className="space-y-5 text-base leading-relaxed text-neutral-300">
-          <p>
-            I&rsquo;m Jae Beck, a Huntersville, North Carolina dad who spends a
-            lot of weekends on sidelines with a camera. beck.photos is where I
-            share game galleries from Corvian school sports and the youth teams
-            my boys play on — soccer, baseball, basketball, football, and
-            wrestling.
-          </p>
-          <p>
-            Photos here are free for players and families to download and share.
-            If you post one, a credit to beck.photos is appreciated. Please
-            don&rsquo;t use them commercially without asking first.
-          </p>
-          <p>
-            Questions, corrections, or a photo you&rsquo;d like taken down?
-            Email me at{" "}
-            <a
-              href="mailto:beck.jae@gmail.com"
-              className="text-white underline decoration-neutral-500 underline-offset-4 hover:decoration-neutral-100 transition"
-            >
-              beck.jae@gmail.com
-            </a>{" "}
-            and I&rsquo;ll take care of it.
-          </p>
+          {paragraphs.map((text, i) => renderParagraph(text, i))}
         </div>
 
         <a

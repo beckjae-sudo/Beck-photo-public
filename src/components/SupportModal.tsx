@@ -5,7 +5,15 @@ import { X, ExternalLink, HardDrive, Sparkles, Heart, Check, Copy } from "lucide
 
 export type FundType = "gear" | "jaden";
 
+export interface SupportCopy {
+  support_gear_tagline?: string;
+  support_gear_description?: string;
+  support_jaden_tagline?: string;
+  support_jaden_description?: string;
+}
+
 interface SupportModalProps {
+  copy?: SupportCopy;
   isOpen: boolean;
   onClose: () => void;
   defaultFund?: FundType;
@@ -48,7 +56,7 @@ const FUNDS: Record<FundType, FundDetails> = {
   },
 };
 
-export default function SupportModal({ isOpen, onClose, defaultFund = "gear" }: SupportModalProps) {
+export default function SupportModal({ copy, isOpen, onClose, defaultFund = "gear" }: SupportModalProps) {
   const [selectedFund, setSelectedFund] = useState<FundType>(defaultFund);
   const [copied, setCopied] = useState(false);
 
@@ -70,7 +78,18 @@ export default function SupportModal({ isOpen, onClose, defaultFund = "gear" }: 
 
   if (!isOpen) return null;
 
-  const current = FUNDS[selectedFund] || FUNDS["gear"];
+  const base = FUNDS[selectedFund] || FUNDS["gear"];
+  const current = {
+    ...base,
+    tagline:
+      (selectedFund === "gear"
+        ? copy?.support_gear_tagline
+        : copy?.support_jaden_tagline) || base.tagline,
+    description:
+      (selectedFund === "gear"
+        ? copy?.support_gear_description
+        : copy?.support_jaden_description) || base.description,
+  };
   const venmoWebUrl = `https://venmo.com/u/${current.handle}?txn=pay&note=${encodeURIComponent(current.note)}`;
 
   const copyHandle = () => {

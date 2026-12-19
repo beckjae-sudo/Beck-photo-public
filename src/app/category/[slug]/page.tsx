@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CategoryGalleryView, { AlbumSummary } from "@/components/CategoryGalleryView";
 import { getPublicSiteConfig, getVisibleAlbums, getPublicBaseUrl } from "@/lib/r2";
-import { categorySlug } from "@/lib/types";
+import { categorySlug, categoryOverline } from "@/lib/types";
 import { fontVariableFor } from "@/lib/fonts";
 
 export const dynamic = "force-dynamic";
@@ -143,6 +143,8 @@ export default async function CategoryPage({
       sportTitle={titleForSlug(slug, matched)}
       albums={enrichedAlbums}
       fontUiVar={fontVariableFor(config.font_ui)}
+      overline={categoryOverline(config, matched[0]?.category || titleForSlug(slug, matched))}
+      supportCopy={config}
     />
   );
 }

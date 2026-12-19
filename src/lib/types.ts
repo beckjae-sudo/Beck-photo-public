@@ -109,6 +109,48 @@ export interface PublicSiteConfig {
    *  describing the subject team's kit, so the number reader can tell
    *  our players from the opposing team. Managed next to the rosters. */
   team_descriptions: TeamDescriptionMap;
+  /** Splash top-bar archive label, e.g. "ARCHIVE / VOL. 02". */
+  splash_archive_label: string;
+  /** Category-page overlines: sports categories vs the featured/misc one. */
+  category_overline_sports: string;
+  category_overline_featured: string;
+  /** About page copy. Body paragraphs separated by blank lines. */
+  about_heading: string;
+  about_body: string;
+  /** Support modal fund copy (taglines + descriptions). */
+  support_gear_tagline: string;
+  support_gear_description: string;
+  support_jaden_tagline: string;
+  support_jaden_description: string;
+}
+
+/** Trim/clamp an admin-editable copy field, falling back when blank. */
+export function sanitizeCopyText(
+  value: unknown,
+  fallback: string,
+  maxLength = 200
+): string {
+  const text = typeof value === "string" ? value.trim() : "";
+  if (!text) return fallback;
+  return text.slice(0, maxLength);
+}
+
+/** True for the misc/featured category that is not a sport archive. */
+export function isFeaturedCategory(name?: string | null): boolean {
+  return (name || "").trim().toLowerCase().startsWith("more from");
+}
+
+/** Overline label for a category page, from config copy fields. */
+export function categoryOverline(
+  config: Pick<
+    PublicSiteConfig,
+    "category_overline_sports" | "category_overline_featured"
+  >,
+  categoryName?: string | null
+): string {
+  return isFeaturedCategory(categoryName)
+    ? config.category_overline_featured
+    : config.category_overline_sports;
 }
 
 /** Clamp a brightness value to the 0-100 range, falling back when invalid. */
@@ -152,6 +194,21 @@ export const DEFAULT_PUBLIC_CONFIG: PublicSiteConfig = {
   font_ui: "geist",
   rosters: {},
   team_descriptions: {},
+  splash_archive_label: "ARCHIVE / VOL. 02",
+  category_overline_sports: "SPORT ARCHIVE",
+  category_overline_featured: "FEATURED ARCHIVE",
+  about_heading: "About beck.photos",
+  about_body: [
+    "I\u2019m Jae Beck, a Huntersville, North Carolina dad who spends a lot of weekends on sidelines with a camera. beck.photos is where I share game galleries from Corvian school sports and the youth teams my boys play on \u2014 soccer, baseball, basketball, football, and wrestling.",
+    "Photos here are free for players and families to download and share. If you post one, a credit to beck.photos is appreciated. Please don\u2019t use them commercially without asking first.",
+    "Questions, corrections, or a photo you\u2019d like taken down? Email me at beck.jae@gmail.com and I\u2019ll take care of it.",
+  ].join("\n\n"),
+  support_gear_tagline: "Site & Equipment Reinvestment",
+  support_gear_description:
+    "Keeps the servers running and helps fund fast SD cards, lens cleaning, and camera maintenance.",
+  support_jaden_tagline: "Jaden Beck \u2014 Photography & Media",
+  support_jaden_description:
+    "Direct support for Jaden's time behind the lens, editing sideline action, and high school creative projects.",
 };
 
 export function isAlbumVisible(

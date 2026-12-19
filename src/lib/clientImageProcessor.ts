@@ -1,5 +1,75 @@
 export type MediaType = "image" | "video";
 
+/** Camera EXIF captured at upload. GPS, serials and owner names are
+ *  deliberately never read into this shape. */
+export interface PhotoExif {
+  make?: string;
+  model?: string;
+  lensModel?: string;
+  focalLength?: number;
+  aperture?: number;
+  shutterSpeed?: number;
+  iso?: number;
+  capturedAt?: string;
+}
+
+function cleanExifString(value: unknown): string | undefined {
+  const text = typeof value === "string" ? value.trim() : "";
+  return text ? text.slice(0, 120) : undefined;
+}
+
+function cleanExifNumber(value: unknown): number | undefined {
+  const n = typeof value === "number" ? value : Number(value);
+  return Number.isFinite(n) && n > 0 ? n : undefined;
+}
+
+/**
+ * Parse camera EXIF from an image file in the browser. Only the display
+ * fields below are kept; GPS is disabled in the parser and serial/owner
+ * tags are never picked. Returns undefined when nothing usable is found.
+ */
+export async function extractPhotoExif(
+  file: File
+): Promise<PhotoExif | undefined> {
+  try {
+    const exifr = (await import("exifr")).default;
+    const raw = await exifr.parse(file, {
+      gps: false,
+      pick: [
+        "Make",
+        "Model",
+        "LensModel",
+        "FocalLength",
+        "FNumber",
+        "ExposureTime",
+        "ISO",
+        "DateTimeOriginal",
+        "CreateDate",
+      ],
+    });
+    if (!raw) return undefined;
+    const captured = raw.DateTimeOriginal || raw.CreateDate;
+    const exif: PhotoExif = {
+      make: cleanExifString(raw.Make),
+      model: cleanExifString(raw.Model),
+      lensModel: cleanExifString(raw.LensModel),
+      focalLength: cleanExifNumber(raw.FocalLength),
+      aperture: cleanExifNumber(raw.FNumber),
+      shutterSpeed: cleanExifNumber(raw.ExposureTime),
+      iso: cleanExifNumber(raw.ISO),
+      capturedAt:
+        captured instanceof Date && !Number.isNaN(captured.getTime())
+          ? captured.toISOString()
+          : cleanExifString(captured),
+    };
+    return Object.values(exif).some((v) => v !== undefined)
+      ? exif
+      : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export interface ProcessedPhoto {
   uid: string;
   file: File;
@@ -224,6 +294,7 @@ export async function processImageInBrowser(file: File): Promise<ProcessedPhoto>
         const aspectRatio = Number((width / height).toFixed(4));
 
         const { displayBlob, thumbBlob } = await renderRetinaAndThumbBlobs(img, width, height);
+        const exif = await extractPhotoExif(file);
 
         resolve({
           uid: Math.random().toString(36).substring(2, 9),
@@ -239,6 +310,7 @@ export async function processImageInBrowser(file: File): Promise<ProcessedPhoto>
           type: "image",
           metadata: {
             lastModified: file.lastModified,
+            ...(exif ? { exif } : {}),
           },
         });
       } catch (err) {

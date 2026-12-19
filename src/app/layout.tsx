@@ -14,9 +14,28 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "BECK / PHOTO — Action & High-Resolution Athletics",
+  metadataBase: new URL("https://beck.photos"),
+  title: {
+    default: "BECK / PHOTO — Action & High-Resolution Athletics",
+    template: "%s | BECK / PHOTO",
+  },
   description:
     "Sports action photography by Jaden Beck. Browse recent game galleries and download high-resolution photos.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: "BECK / PHOTO",
+    url: "https://beck.photos/",
+    title: "BECK / PHOTO — Action & High-Resolution Athletics",
+    description:
+      "Sports action photography by Jaden Beck. Browse recent game galleries and download high-resolution photos.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "BECK / PHOTO — Action & High-Resolution Athletics",
+    description:
+      "Sports action photography by Jaden Beck. Browse recent game galleries and download high-resolution photos.",
+  },
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [
@@ -37,7 +56,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${ALL_FONT_VARIABLES} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col bg-neutral-950 text-neutral-100">{children}</body>
     </html>
   );
 }

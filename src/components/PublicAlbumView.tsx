@@ -59,6 +59,7 @@ import {
   DEFAULT_PUBLIC_CONFIG,
   PublicSiteConfig,
   clampBrightness,
+  displayAlbumDate,
 } from "@/lib/types";
 import { fontVariableFor } from "@/lib/fonts";
 
@@ -1316,7 +1317,7 @@ export default function PublicAlbumView() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-neutral-950 flex flex-col items-center justify-center text-white gap-3">
+      <div className="min-h-screen w-full bg-neutral-950 flex flex-col items-center justify-center text-white gap-3">
         <Loader2 size={32} className="animate-spin text-blue-500" />
         <p className="text-sm text-neutral-400 font-mono">Loading gallery archive...</p>
       </div>
@@ -1325,10 +1326,10 @@ export default function PublicAlbumView() {
 
   if (errorMessage || !album) {
     return (
-      <div className="min-h-screen bg-neutral-950 flex flex-col items-center justify-center p-6 text-center space-y-4 text-white max-w-lg mx-auto">
+      <div className="min-h-screen w-full bg-neutral-950 flex flex-col items-center justify-center p-6 text-center space-y-4 text-white">
         <AlertCircle size={40} className="text-red-400 mx-auto" />
-        <h2 className="text-lg font-bold">Unable to Load Album</h2>
-        <p className="text-neutral-400 text-xs font-mono bg-neutral-900 border border-neutral-800 p-3 rounded-lg text-left break-all">
+        <h1 className="text-lg font-bold">Unable to Load Album</h1>
+        <p className="text-neutral-400 text-xs font-mono bg-neutral-900 border border-neutral-800 p-3 rounded-lg text-left break-all max-w-lg w-full">
           <strong>Error:</strong> {errorMessage || "Album not found"}<br />
           {failedUrl && <><strong>Target:</strong> {failedUrl}</>}
         </p>
@@ -1359,7 +1360,7 @@ export default function PublicAlbumView() {
                   idx % 3 === 0 ? "aspect-4/3" : idx % 2 === 0 ? "aspect-square" : "aspect-3/4"
                 }`}
               >
-                <img src={url} alt="" className="w-full h-full object-cover" loading="lazy" />
+                <img src={url} alt="" aria-hidden="true" className="w-full h-full object-cover" loading="lazy" decoding="async" />
               </div>
             ))}
           </div>
@@ -1429,10 +1430,10 @@ export default function PublicAlbumView() {
 
           <div className="flex flex-wrap items-center justify-between gap-4 pt-1 border-b border-neutral-800/60 pb-4">
             <div className="flex items-center gap-4">
-              {album.date && (
+              {displayAlbumDate(album.date) && (
                 <div className="flex items-center gap-1.5 text-xs text-neutral-400 font-mono">
                   <Calendar size={13} />
-                  <span>{album.date}</span>
+                  <span>{displayAlbumDate(album.date)}</span>
                 </div>
               )}
               <button
@@ -1737,7 +1738,8 @@ export default function PublicAlbumView() {
               >
                 <img
                   src={photo.urls.thumb}
-                  alt={photo.original_filename}
+                  alt={`${album.title} photo ${idx + 1}`}
+                  decoding="async"
                   className="w-full h-auto block object-cover group-hover:scale-[1.02] transition duration-300"
                   loading="lazy"
                   style={photo.aspect_ratio ? { aspectRatio: `${photo.aspect_ratio}` } : undefined}
@@ -2110,7 +2112,7 @@ export default function PublicAlbumView() {
                     key={selectedPhoto.id}
                     src={activeImageSrc}
                     onLoad={() => setLoadedPhotoId(selectedPhoto.id)}
-                    alt={selectedPhoto.original_filename}
+                    alt={`${album.title} photo ${(selectedIndex ?? 0) + 1}`}
                     className="rounded-lg shadow-2xl pointer-events-none select-none"
                     style={
                       isZoomed
@@ -2208,7 +2210,7 @@ export default function PublicAlbumView() {
                   key={selectedPhoto.id}
                   src={activeImageSrc}
                   onLoad={() => setLoadedPhotoId(selectedPhoto.id)}
-                  alt={selectedPhoto.original_filename}
+                  alt={`${album.title} photo ${(selectedIndex ?? 0) + 1}`}
                   className="w-full h-full object-contain pointer-events-none select-none"
                   style={{
                     imageRendering: "-webkit-optimize-contrast" as any,

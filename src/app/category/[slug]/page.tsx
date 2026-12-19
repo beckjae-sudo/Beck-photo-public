@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CategoryGalleryView, { AlbumSummary } from "@/components/CategoryGalleryView";
 import { getPublicSiteConfig, getVisibleAlbums, getPublicBaseUrl } from "@/lib/r2";
@@ -42,6 +43,54 @@ function titleForSlug(slug: string, albums: AlbumSummary[]): string {
   );
 }
 
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const resolvedParams = await params;
+  const slug = decodeURIComponent(resolvedParams?.slug || "").toLowerCase().trim();
+  const [config, albums] = await Promise.all([
+    getPublicSiteConfig(),
+    getVisibleAlbums(),
+  ]);
+  const matched = albums.filter((a) =>
+    matchesSlug(a, slug, config.visible_categories)
+  );
+  if (matched.length === 0) {
+    return {
+      title: "Gallery not found",
+      description: "This gallery does not exist or is not shared publicly.",
+      robots: { index: false, follow: false },
+    };
+  }
+  const title = titleForSlug(slug, matched);
+  const description = `${title} game galleries on Beck/Photo — ${matched.length} ${
+    matched.length === 1 ? "album" : "albums"
+  } with free high-resolution downloads.`;
+  const canonical = `/category/${slug}`;
+  const cover = matched.find((a) => a.cover_url)?.cover_url;
+  return {
+    title,
+    description,
+    alternates: { canonical },
+    openGraph: {
+      type: "website",
+      siteName: "BECK / PHOTO",
+      url: canonical,
+      title: `${title} | BECK / PHOTO`,
+      description,
+      ...(cover ? { images: [{ url: cover }] } : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | BECK / PHOTO`,
+      description,
+      ...(cover ? { images: [cover] } : {}),
+    },
+  };
+}
+
 export default async function CategoryPage({
   params,
 }: {
@@ -74,7 +123,7 @@ export default async function CategoryPage({
           const manifestData = await manifestRes.json();
           const photoUrls = (manifestData.photos || []).map(
             (p: { urls?: { display?: string; thumb?: string } }) =>
-              p.urls?.display || p.urls?.thumb
+              p.urls?.thumb || p.urls?.display
           );
           return { ...album, photos_pool: photoUrls };
         }

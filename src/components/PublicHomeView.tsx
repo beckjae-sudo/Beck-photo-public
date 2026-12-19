@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import { ArrowRight, Coffee, LayoutGrid } from "lucide-react";
+import { ArrowRight, Coffee, LayoutGrid, Search, X } from "lucide-react";
 import SupportModal, { FundType } from "@/components/SupportModal";
 import AlbumCard from "@/components/AlbumCard";
 import { AlbumSummary, PublicSiteConfig, categorySlug, clampBrightness } from "@/lib/types";
@@ -53,6 +53,9 @@ export default function PublicHomeView({
   const [showSplash, setShowSplash] = useState(true);
   const [currentCoverIndex, setCurrentCoverIndex] = useState(0);
   const [isSupportOpen, setIsSupportOpen] = useState(false);
+  const [showAllAlbums, setShowAllAlbums] = useState(false);
+  const [albumSearch, setAlbumSearch] = useState("");
+  const [albumCategory, setAlbumCategory] = useState<string | null>(null);
   const [supportFund, setSupportFund] = useState<FundType>("gear");
 
   // Admin-set site-wide background brightness (0-100), from site config.
@@ -142,6 +145,19 @@ export default function PublicHomeView({
     config.latest_count > 0 ? Math.min(50, Math.floor(config.latest_count)) : 3;
   const latestAlbums = albums.slice(0, latestCount);
 
+  const filteredAlbums = useMemo(() => {
+    const q = albumSearch.trim().toLowerCase();
+    return albums.filter((a) => {
+      if (albumCategory && (a.category || "").toLowerCase() !== albumCategory.toLowerCase())
+        return false;
+      if (!q) return true;
+      return (
+        a.title.toLowerCase().includes(q) ||
+        (a.category || "").toLowerCase().includes(q)
+      );
+    });
+  }, [albums, albumSearch, albumCategory]);
+
   // Per-category album counts, memoized (pill bar can hold many categories)
   const albumCounts = useMemo(() => {
     const counts = new Map<string, number>();
@@ -162,22 +178,39 @@ export default function PublicHomeView({
       {showSplash && (
         <div className="fixed inset-0 z-50 flex flex-col items-center justify-between p-8 md:p-14 bg-black overflow-hidden">
           {splashPhotos.length > 0 ? (
-            splashPhotos.map((item, idx) => (
-              <div
-                key={`${item.url}-${idx}`}
-                className="absolute inset-0 transition-opacity duration-1000 ease-in-out pointer-events-none"
-                style={{ opacity: idx === currentCoverIndex ? splashOpacity : 0 }}
-              >
-                <img
-                  src={item.url}
-                  alt=""
+            // Mount only previous (fading out), current, and next (preloading)
+            // slides — not every cover — while preserving the crossfade.
+            (splashPhotos.length === 1
+              ? [0]
+              : splashPhotos.length === 2
+                ? [0, 1]
+                : [-1, 0, 1]
+            ).map((offset) => {
+              const idx =
+                (currentCoverIndex + offset + splashPhotos.length) %
+                splashPhotos.length;
+              const item = splashPhotos[idx];
+              const isCurrent = offset === 0;
+              return (
+                <div
+                  key={`${item.url}-${idx}`}
+                  className="absolute inset-0 transition-opacity duration-1000 ease-in-out pointer-events-none"
+                  style={{ opacity: isCurrent ? splashOpacity : 0 }}
                   aria-hidden="true"
-                  className="w-full h-full object-cover"
-                  style={getFocalPointStyle(item.focal_point)}
-                  loading={idx === 0 ? "eager" : "lazy"}
-                />
-              </div>
-            ))
+                >
+                  <img
+                    src={item.url}
+                    alt=""
+                    aria-hidden="true"
+                    className="w-full h-full object-cover"
+                    style={getFocalPointStyle(item.focal_point)}
+                    loading={isCurrent ? "eager" : "lazy"}
+                    decoding="async"
+                    fetchPriority={isCurrent && currentCoverIndex === 0 ? "high" : "auto"}
+                  />
+                </div>
+              );
+            })
           ) : (
             <div className="absolute inset-0 bg-gradient-to-br from-neutral-950 via-black to-neutral-900 opacity-90" />
           )}
@@ -197,7 +230,7 @@ export default function PublicHomeView({
           {/* Center brand */}
           <div className="relative z-10 text-center space-y-7 max-w-3xl mx-auto flex flex-col items-center">
             <div className="space-y-3">
-              <h1
+              <p
                 className="text-5xl sm:text-7xl md:text-8xl font-black uppercase tracking-[-0.07em] text-white flex items-center justify-center gap-2 drop-shadow-2xl"
                 style={ff(config.font_brand)}
               >
@@ -210,7 +243,7 @@ export default function PublicHomeView({
                 <span className="bg-clip-text text-transparent bg-gradient-to-b from-white via-neutral-100 to-neutral-400">
                   PHOTO
                 </span>
-              </h1>
+              </p>
               <p
                 className="text-[11px] sm:text-xs uppercase tracking-[0.45em] text-neutral-200 font-mono font-medium drop-shadow-md"
                 style={ff(config.font_badge)}
@@ -271,9 +304,11 @@ export default function PublicHomeView({
                   <img
                     src={item.url}
                     alt=""
+                    aria-hidden="true"
                     className="w-full h-full object-cover"
                     style={getFocalPointStyle(item.focal_point)}
                     loading="lazy"
+                    decoding="async"
                   />
                 </div>
               ))}
@@ -299,6 +334,12 @@ export default function PublicHomeView({
               </button>
 
               <div className="flex items-center gap-3">
+                <Link
+                  href="/about"
+                  className="text-xs font-mono text-neutral-300 hover:text-white transition py-2 px-2 min-h-[40px] flex items-center"
+                >
+                  ABOUT
+                </Link>
                 <button
                   onClick={() => openSupport("gear")}
                   className="flex items-center gap-1.5 text-xs font-mono text-neutral-300 hover:text-white transition py-2 px-3 min-h-[40px] rounded-lg bg-neutral-900/80 hover:bg-neutral-800 border border-neutral-800 hover:border-neutral-700 cursor-pointer"
@@ -329,21 +370,25 @@ export default function PublicHomeView({
 
           <main className="relative max-w-7xl mx-auto px-6 pt-10 pb-16 space-y-12 w-full">
             {/* Hero */}
-            <div className="text-center space-y-4 max-w-3xl mx-auto">
+            <div className="relative text-center space-y-4 max-w-3xl mx-auto px-6 py-8">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -z-0 rounded-3xl bg-radial from-black/70 via-black/45 to-transparent"
+              />
               <p
-                className="text-[11px] sm:text-xs uppercase tracking-[0.45em] text-neutral-400 font-mono"
+                className="relative text-[11px] sm:text-xs uppercase tracking-[0.45em] text-neutral-300 font-mono"
                 style={ff(config.font_badge)}
               >
                 {config.badge_text}
               </p>
               <h1
-                className="text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight text-white"
+                className="relative text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight text-white drop-shadow-lg"
                 style={ff(config.font_headline)}
               >
                 {config.hero_headline}
               </h1>
               <p
-                className="text-sm sm:text-base text-neutral-400 max-w-xl mx-auto"
+                className="relative text-sm sm:text-base text-neutral-300 max-w-xl mx-auto"
                 style={ff(config.font_description)}
               >
                 {config.hero_description}
@@ -377,22 +422,103 @@ export default function PublicHomeView({
               </div>
             )}
 
-            {/* Latest albums showcase */}
+            {/* Latest albums showcase / expandable All Albums */}
             <div className="space-y-4">
-              <div className="flex items-center justify-between border-b border-neutral-800/80 pb-3">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-800/80 pb-3">
                 <span className="text-xs font-mono tracking-widest text-neutral-400 uppercase">
-                  Latest Albums
+                  {showAllAlbums ? "All Albums" : "Latest Albums"}
                 </span>
-                <span className="text-[11px] font-mono text-neutral-500">
-                  Showing {latestAlbums.length} of {albums.length}
-                </span>
+                <div className="flex items-center gap-4">
+                  <span className="text-[11px] font-mono text-neutral-500">
+                    Showing{" "}
+                    {showAllAlbums ? filteredAlbums.length : latestAlbums.length} of{" "}
+                    {albums.length}
+                  </span>
+                  {albums.length > latestAlbums.length && (
+                    <button
+                      onClick={() => setShowAllAlbums((v) => !v)}
+                      aria-expanded={showAllAlbums}
+                      className="text-[11px] font-mono tracking-widest uppercase text-neutral-200 hover:text-white border border-neutral-700 hover:border-neutral-400 rounded-full px-4 min-h-[40px] transition cursor-pointer bg-neutral-900/80"
+                    >
+                      {showAllAlbums ? "Show latest" : `View all ${albums.length}`}
+                    </button>
+                  )}
+                </div>
               </div>
 
-              {latestAlbums.length > 0 ? (
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  {latestAlbums.map((album) => (
+              {showAllAlbums && (
+                <div className="space-y-3">
+                  <div className="relative max-w-md">
+                    <Search
+                      size={15}
+                      className="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-500 pointer-events-none"
+                    />
+                    <input
+                      type="search"
+                      value={albumSearch}
+                      onChange={(e) => setAlbumSearch(e.target.value)}
+                      placeholder="Search albums…"
+                      aria-label="Search albums"
+                      className="w-full min-h-[44px] rounded-full bg-neutral-900/90 border border-neutral-800 focus:border-neutral-400 outline-none pl-10 pr-10 text-sm text-neutral-100 placeholder:text-neutral-500"
+                    />
+                    {albumSearch && (
+                      <button
+                        onClick={() => setAlbumSearch("")}
+                        aria-label="Clear search"
+                        className="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-neutral-400 hover:text-white cursor-pointer"
+                      >
+                        <X size={15} />
+                      </button>
+                    )}
+                  </div>
+                  {categories.length > 0 && (
+                    <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
+                      <button
+                        onClick={() => setAlbumCategory(null)}
+                        aria-pressed={albumCategory === null}
+                        className={`px-4 min-h-[40px] rounded-full border text-xs font-mono uppercase tracking-wider transition cursor-pointer ${
+                          albumCategory === null
+                            ? "bg-neutral-100 text-black border-neutral-100 font-bold"
+                            : "bg-neutral-900/80 text-neutral-300 border-neutral-800 hover:border-neutral-500"
+                        }`}
+                      >
+                        All
+                      </button>
+                      {categories.map((cat) => (
+                        <button
+                          key={cat}
+                          onClick={() =>
+                            setAlbumCategory(albumCategory === cat ? null : cat)
+                          }
+                          aria-pressed={albumCategory === cat}
+                          className={`px-4 min-h-[40px] rounded-full border text-xs font-mono uppercase tracking-wider transition cursor-pointer ${
+                            albumCategory === cat
+                              ? "bg-neutral-100 text-black border-neutral-100 font-bold"
+                              : "bg-neutral-900/80 text-neutral-300 border-neutral-800 hover:border-neutral-500"
+                          }`}
+                        >
+                          {cat}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {(showAllAlbums ? filteredAlbums : latestAlbums).length > 0 ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {(showAllAlbums ? filteredAlbums : latestAlbums).map((album) => (
                     <AlbumCard key={album.id} album={album} />
                   ))}
+                </div>
+              ) : showAllAlbums ? (
+                <div className="rounded-2xl border border-neutral-800/80 bg-neutral-900/50 p-10 text-center space-y-2">
+                  <p className="text-sm font-semibold text-neutral-200 font-mono uppercase tracking-wider">
+                    No albums match
+                  </p>
+                  <p className="text-xs text-neutral-500">
+                    Try a different search or category.
+                  </p>
                 </div>
               ) : (
                 <div className="rounded-2xl border border-neutral-800/80 bg-neutral-900/50 p-10 text-center space-y-2">
@@ -416,6 +542,9 @@ export default function PublicHomeView({
                 </span>
               </div>
               <div className="flex items-center gap-6">
+                <Link href="/about" className="hover:text-neutral-300 transition">
+                  ABOUT / CONTACT
+                </Link>
                 <button
                   onClick={() => openSupport("gear")}
                   className="hover:text-neutral-300 transition flex items-center gap-1.5 cursor-pointer"

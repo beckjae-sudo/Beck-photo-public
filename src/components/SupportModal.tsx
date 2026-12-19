@@ -20,6 +20,7 @@ interface FundDetails {
   icon: any;
   note: string;
   badge: string;
+  qrSrc: string;
 }
 
 const FUNDS: Record<FundType, FundDetails> = {
@@ -30,6 +31,7 @@ const FUNDS: Record<FundType, FundDetails> = {
     handle: "Jae-Beck-1",
     note: "Gear & Storage Fund",
     badge: "SITE REINVESTMENT",
+    qrSrc: "/venmo-qr-gear.svg",
     description: "Keeps the servers running and helps fund fast SD cards, lens cleaning, and camera maintenance.",
     icon: HardDrive,
   },
@@ -40,6 +42,7 @@ const FUNDS: Record<FundType, FundDetails> = {
     handle: "ShotByJaden2",
     note: "Jaden Creator Fund",
     badge: "STUDENT CREATOR",
+    qrSrc: "/venmo-qr-jaden.svg",
     description: "Direct support for Jaden's time behind the lens, editing sideline action, and high school creative projects.",
     icon: Sparkles,
   },
@@ -56,11 +59,19 @@ export default function SupportModal({ isOpen, onClose, defaultFund = "gear" }: 
     }
   }, [isOpen, defaultFund]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const current = FUNDS[selectedFund] || FUNDS["gear"];
   const venmoWebUrl = `https://venmo.com/u/${current.handle}?txn=pay&note=${encodeURIComponent(current.note)}`;
-  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(venmoWebUrl)}`;
 
   const copyHandle = () => {
     navigator.clipboard.writeText(`@${current.handle}`);
@@ -115,11 +126,11 @@ export default function SupportModal({ isOpen, onClose, defaultFund = "gear" }: 
                 }}
                 className={`flex items-center justify-center gap-2 py-3 px-3 transition border-b-2 text-center cursor-pointer ${
                   isActive
-                    ? "border-blue-500 bg-neutral-800/60 text-white font-bold"
+                    ? "border-neutral-100 bg-neutral-800/60 text-white font-bold"
                     : "border-transparent text-neutral-400 hover:text-neutral-200 hover:bg-neutral-900/40"
                 }`}
               >
-                <Icon size={14} className={isActive ? "text-blue-400" : "text-neutral-500"} />
+                <Icon size={14} className={isActive ? "text-neutral-100" : "text-neutral-500"} />
                 <span className="truncate">{f.title}</span>
               </button>
             );
@@ -155,7 +166,7 @@ export default function SupportModal({ isOpen, onClose, defaultFund = "gear" }: 
             {/* Desktop High-Contrast QR Display */}
             <div className="flex flex-col items-center justify-center p-3.5 bg-white rounded-xl shadow-inner space-y-2">
               <img
-                src={qrUrl}
+                src={current.qrSrc}
                 alt={`Venmo QR for @${current.handle}`}
                 className="w-32 h-32 object-contain"
               />

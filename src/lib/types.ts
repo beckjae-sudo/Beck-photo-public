@@ -166,3 +166,16 @@ export function isAlbumVisible(
 export function categorySlug(category: string): string {
   return category.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 }
+
+/** Placeholder dates stored for undated albums; never shown to visitors. */
+export function displayAlbumDate(date?: string | null): string | null {
+  const d = (date || "").trim();
+  if (!d || d === "1999-01-01" || d.startsWith("1999-01-01")) return null;
+  return d;
+}
+
+/** "1 photo" / "N photos" label for an album photo count. */
+export function photoCountLabel(count?: number | null): string {
+  const n = count || 0;
+  return `${n} ${n === 1 ? "photo" : "photos"}`;
+}

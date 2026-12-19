@@ -6,6 +6,7 @@ import { ArrowLeft, Folder, Calendar, Layers, Coffee, Share2 } from "lucide-reac
 import SupportModal, { FundType } from "@/components/SupportModal";
 import ShareSheet from "@/components/ShareSheet";
 import { shuffleArray, getFocalPointStyle } from "@/lib/imageRandomizer";
+import { displayAlbumDate, photoCountLabel } from "@/lib/types";
 
 export interface AlbumSummary {
   id: string;
@@ -83,6 +84,9 @@ export default function CategoryGalleryView({
                 <img
                   src={url}
                   alt=""
+                  aria-hidden="true"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                   style={getFocalPointStyle()}
                 />
@@ -133,7 +137,7 @@ export default function CategoryGalleryView({
         <main className="max-w-7xl mx-auto px-6 pt-10 space-y-12">
           <div className="space-y-2 border-b border-neutral-800/80 pb-6">
             <span className="text-xs font-semibold uppercase tracking-wider text-blue-400 font-mono block">
-              Sport Archive
+              SPORT ARCHIVE
             </span>
             <h1 className="text-4xl sm:text-5xl font-black text-white tracking-tight uppercase">
               {sportTitle}
@@ -160,8 +164,10 @@ export default function CategoryGalleryView({
                     {album.cover_url ? (
                       <img
                         src={album.cover_url}
-                        alt={album.title}
+                        alt={`${album.title} album cover`}
                         className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                        loading="lazy"
+                        decoding="async"
                         style={getFocalPointStyle(album.focal_point)}
                       />
                     ) : (
@@ -178,7 +184,7 @@ export default function CategoryGalleryView({
                     )}
 
                     <span className="absolute bottom-3 right-3 px-2 py-0.5 rounded text-[10px] font-medium bg-black/60 backdrop-blur-md text-neutral-300 flex items-center gap-1 border border-white/10 font-mono">
-                      <Layers size={11} /> {album.photo_count || 0} photos
+                      <Layers size={11} /> {photoCountLabel(album.photo_count)}
                     </span>
                   </div>
 
@@ -186,10 +192,10 @@ export default function CategoryGalleryView({
                     <h3 className="text-base font-bold text-white group-hover:text-blue-400 transition leading-snug">
                       {album.title}
                     </h3>
-                    {album.date && (
+                    {displayAlbumDate(album.date) && (
                       <div className="flex items-center gap-1.5 text-xs text-neutral-400 font-mono">
                         <Calendar size={13} />
-                        <span>{album.date}</span>
+                        <span>{displayAlbumDate(album.date)}</span>
                       </div>
                     )}
                   </div>

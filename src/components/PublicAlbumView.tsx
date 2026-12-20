@@ -1385,7 +1385,7 @@ export default function PublicAlbumView() {
 
   return (
     <div
-      className="min-h-screen bg-neutral-950 text-neutral-100 pb-28 relative select-none"
+      className="min-h-screen bg-neutral-950 text-neutral-100 relative select-none"
       style={{ fontFamily: `var(${fontVariableFor(siteConfig.font_ui)})` }}
     >
       {/* Mosaic backdrop from this album's photos (admin-set brightness) */}
@@ -1410,7 +1410,8 @@ export default function PublicAlbumView() {
         </div>
       )}
       <div className="pointer-events-none fixed inset-0 z-0 bg-gradient-to-t from-neutral-950 via-transparent to-neutral-950/80" />
-      <header className="border-b border-neutral-800/80 sticky top-0 z-30 bg-neutral-950/80 backdrop-blur-md">
+      <div className="relative z-10 min-h-screen bg-neutral-950 pb-28">
+      <header className="border-b border-neutral-800/80 sticky top-0 z-30 bg-neutral-950">
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
           <Link
             href="/"
@@ -1456,7 +1457,7 @@ export default function PublicAlbumView() {
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-6 pt-10 space-y-8 relative z-10">
+      <main className="max-w-7xl mx-auto px-6 pt-10 space-y-8">
         <div className="space-y-3">
           {viewerName && (
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-blue-950/60 border border-blue-800/80 text-blue-300">
@@ -1472,7 +1473,7 @@ export default function PublicAlbumView() {
           <h1 className="text-3xl md:text-4xl font-extrabold text-white">{album.title}</h1>
 
           <div className="flex flex-wrap items-center justify-between gap-4 pt-1 border-b border-neutral-800/60 pb-4">
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
               {displayAlbumDate(album.date) && (
                 <div className="flex items-center gap-1.5 text-xs text-neutral-400 font-mono">
                   <Calendar size={13} />
@@ -1481,7 +1482,7 @@ export default function PublicAlbumView() {
               )}
               <button
                 onClick={handleSelectAll}
-                className="flex items-center gap-1.5 text-xs font-mono text-neutral-300 hover:text-white transition py-2 px-3 min-h-[40px] rounded-lg bg-neutral-900/80 hover:bg-neutral-800 border border-neutral-800 hover:border-neutral-700 cursor-pointer shadow-sm"
+                className="flex items-center gap-1.5 text-xs font-mono text-neutral-300 hover:text-white transition py-2 px-3 min-h-[40px] rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 hover:border-neutral-700 cursor-pointer shadow-sm"
                 title="Select every photo in this album for download"
               >
                 {allDisplaySelected ? (
@@ -1498,7 +1499,7 @@ export default function PublicAlbumView() {
                   for the toggle; the button itself is the claim invitation) */}
               {category &&
                 (myClaims.length > 0 ? (
-                  <div className="flex items-center gap-1 p-1 rounded-lg bg-neutral-900/80 border border-neutral-800 shadow-sm">
+                  <div className="flex items-center gap-1 p-1 rounded-lg bg-neutral-900 border border-neutral-800 shadow-sm">
                     <button
                       type="button"
                       onClick={() => {
@@ -1547,7 +1548,7 @@ export default function PublicAlbumView() {
                   <button
                     type="button"
                     onClick={() => setClaimModalOpen(true)}
-                    className="flex items-center gap-1.5 text-xs font-mono text-neutral-300 hover:text-white transition py-2 px-3 min-h-[40px] rounded-lg bg-neutral-900/80 hover:bg-neutral-800 border border-neutral-800 hover:border-neutral-700 cursor-pointer shadow-sm"
+                    className="flex items-center gap-1.5 text-xs font-mono text-neutral-300 hover:text-white transition py-2 px-3 min-h-[40px] rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 hover:border-neutral-700 cursor-pointer shadow-sm"
                     title="Pick your player to see only their photos"
                   >
                     <UserRound size={13} className="text-blue-400" />
@@ -1556,6 +1557,9 @@ export default function PublicAlbumView() {
                 ))}
             </div>
 
+            <p className="text-[11px] font-mono tracking-wider text-neutral-400">
+              Free high-resolution downloads — no account, no watermark
+            </p>
           </div>
 
           {/* My Player status line + multi-player sub-filter */}
@@ -1871,6 +1875,7 @@ export default function PublicAlbumView() {
           })}
         </div>
       </main>
+      </div>
 
       {/* Floating Batch Actions Bar */}
       {selectedIds.size > 0 && (
@@ -1924,7 +1929,7 @@ export default function PublicAlbumView() {
           {!isImmersive && (
             <>
               {/* Top Controls */}
-              <div className="absolute top-4 right-4 flex items-center gap-2.5 z-50">
+              <div className="absolute top-4 right-4 max-w-[calc(100vw-2rem)] flex flex-wrap items-center justify-end gap-1.5 sm:gap-2.5 z-50">
                 <span className="text-xs font-mono font-medium text-neutral-400 bg-white/5 px-2.5 py-1.5 rounded-lg border border-white/10">
                   {selectedIndex + 1} / {displayPhotos.length}
                 </span>
@@ -1993,7 +1998,7 @@ export default function PublicAlbumView() {
                   ) : (
                     <Download size={13} />
                   )}
-                  <span className="hidden sm:inline">
+                  <span>
                     {downloadingSingle ? "Saving…" : "Download"}
                   </span>
                 </button>

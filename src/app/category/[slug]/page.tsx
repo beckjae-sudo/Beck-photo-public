@@ -65,7 +65,7 @@ export async function generateMetadata({
     };
   }
   const title = titleForSlug(slug, matched);
-  const description = `${title} game galleries on Beck/Photo — ${matched.length} ${
+  const description = `${title} sports photography galleries in Charlotte & Lake Norman, NC on Beck/Photo — ${matched.length} ${
     matched.length === 1 ? "album" : "albums"
   } with free high-resolution downloads.`;
   const canonical = `/category/${slug}`;
@@ -76,11 +76,12 @@ export async function generateMetadata({
     alternates: { canonical },
     openGraph: {
       type: "website",
+      locale: "en_US",
       siteName: "BECK / PHOTO",
       url: canonical,
       title: `${title} | BECK / PHOTO`,
       description,
-      ...(cover ? { images: [{ url: cover }] } : {}),
+      ...(cover ? { images: [{ url: cover, alt: `${title} — BECK / PHOTO` }] } : {}),
     },
     twitter: {
       card: "summary_large_image",

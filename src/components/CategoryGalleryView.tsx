@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, Folder, Calendar, Layers, Coffee, Share2 } from "lucide-react";
 import SupportModal, { FundType, SupportCopy } from "@/components/SupportModal";
 import ShareSheet from "@/components/ShareSheet";
-import { shuffleArray, getFocalPointStyle } from "@/lib/imageRandomizer";
+import { getFocalPointStyle } from "@/lib/imageRandomizer";
 import { displayAlbumDate, photoCountLabel } from "@/lib/types";
 
 export interface AlbumSummary {
@@ -144,25 +144,6 @@ export default function CategoryGalleryView({
   const [isShareOpen, setIsShareOpen] = useState(false);
   const [supportFund, setSupportFund] = useState<FundType>("gear");
 
-  // Pool all photos from the category's albums with Fisher-Yates shuffle
-  const sportMosaicPhotos = useMemo(() => {
-    const pool: string[] = [];
-    albums.forEach((a) => {
-      if (a.photos_pool && a.photos_pool.length > 0) {
-        pool.push(...a.photos_pool);
-      } else if (a.cover_url) {
-        pool.push(a.cover_url);
-      }
-    });
-
-    if (pool.length === 0) return [];
-    let tiles = shuffleArray(pool);
-    while (tiles.length < 24) {
-      tiles = [...tiles, ...shuffleArray(pool)];
-    }
-    return tiles.slice(0, 24);
-  }, [albums]);
-
   const openSupport = (fund: FundType = "gear") => {
     setSupportFund(fund);
     setIsSupportOpen(true);
@@ -170,45 +151,11 @@ export default function CategoryGalleryView({
 
   return (
     <div
-      className="min-h-screen bg-neutral-950 text-neutral-100 pb-20 relative select-none overflow-hidden"
+      className="min-h-screen bg-neutral-950 text-neutral-100 pb-20 relative select-none"
       style={fontUiVar ? { fontFamily: `var(${fontUiVar})` } : undefined}
     >
-      {/* Tight-Gap Sport Mosaic Backdrop */}
-      {sportMosaicPhotos.length > 0 && (
-        <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden opacity-30 select-none">
-          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-1 sm:gap-1.5 p-1 -rotate-1 scale-105 filter saturate-75 contrast-110">
-            {sportMosaicPhotos.map((url, idx) => (
-              <div
-                key={`${url}-${idx}`}
-                className={`rounded-md overflow-hidden bg-neutral-900 ${
-                  idx % 3 === 0
-                    ? "aspect-4/3"
-                    : idx % 2 === 0
-                    ? "aspect-square"
-                    : "aspect-3/4"
-                }`}
-              >
-                <img
-                  src={url}
-                  alt=""
-                  aria-hidden="true"
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover"
-                  style={getFocalPointStyle()}
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Vignette Layer */}
-      <div className="pointer-events-none fixed inset-0 z-0 bg-radial from-transparent via-neutral-950/50 to-neutral-950" />
-      <div className="pointer-events-none fixed inset-0 z-0 bg-gradient-to-t from-neutral-950 via-neutral-950/60 to-neutral-950/80" />
-
       <div className="relative z-10">
-        <header className="border-b border-neutral-800/80 sticky top-0 z-30 bg-neutral-950/80 backdrop-blur-md">
+        <header className="border-b border-neutral-800/80 sticky top-0 z-30 bg-neutral-950">
           <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
             <Link
               href="/"
@@ -265,7 +212,7 @@ export default function CategoryGalleryView({
                 <Link
                   key={album.id}
                   href={`/album/${album.id}`}
-                  className="group relative rounded-2xl overflow-hidden border border-neutral-800/80 hover:border-blue-500/50 bg-neutral-900/70 hover:bg-neutral-900/95 backdrop-blur-sm transition-all duration-300 flex flex-col shadow-xl hover:shadow-2xl hover:shadow-blue-950/40"
+                  className="group relative rounded-2xl overflow-hidden border border-neutral-800/80 hover:border-blue-500/50 bg-neutral-900 transition-all duration-300 flex flex-col shadow-xl hover:shadow-2xl hover:shadow-blue-950/40"
                 >
                   <ScrubCover album={album} />
 

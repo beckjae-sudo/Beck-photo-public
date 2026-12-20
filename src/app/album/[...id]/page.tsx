@@ -40,19 +40,25 @@ export async function generateMetadata({
   const parts = [album.category, date, photoCountLabel(album.photo_count)]
     .filter(Boolean)
     .join(" · ");
-  const description = `${album.title}${parts ? ` — ${parts}` : ""}. Free high-resolution downloads on Beck/Photo.`;
-  const canonical = `/album/${album.id}`;
+  const description = `${album.title}${parts ? ` — ${parts}` : ""}. Free high-resolution sports photography downloads on Beck/Photo (Charlotte / Lake Norman, NC).`;
+  const canonical = `/album/${album.id
+    .split("/")
+    .map((segment) => encodeURIComponent(segment))
+    .join("/")}`;
   return {
     title: album.title,
     description,
     alternates: { canonical },
     openGraph: {
       type: "website",
+      locale: "en_US",
       siteName: "BECK / PHOTO",
       url: canonical,
       title: `${album.title} | BECK / PHOTO`,
       description,
-      ...(album.cover_url ? { images: [{ url: album.cover_url }] } : {}),
+      ...(album.cover_url
+        ? { images: [{ url: album.cover_url, alt: `${album.title} — BECK / PHOTO` }] }
+        : {}),
     },
     twitter: {
       card: "summary_large_image",

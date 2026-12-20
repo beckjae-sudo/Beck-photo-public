@@ -30,6 +30,8 @@
   .warn { background:#f2b134; }
   .over { background:#e74c3c; }
   .info { background:#4a90d9; }
+  .est { opacity:.75; background-image:repeating-linear-gradient(-45deg, rgba(255,255,255,.5) 0 6px, rgba(255,255,255,0) 6px, rgba(255,255,255,0) 12px); border-radius:0; }
+  #waiting { background:#2a2113; border:1px solid #f2b134; border-radius:14px; padding:10px 16px; margin-bottom:11px; font-size:16px; color:#ffd98a; display:none; }
   .pend { opacity:.55; background-image:repeating-linear-gradient(45deg, rgba(255,255,255,.45) 0 6px, rgba(255,255,255,0) 6px, rgba(255,255,255,0) 12px); border-radius:0; }
   .trackers { overflow:hidden; }
   .trk { float:left; width:48.5%; background:#1a2129; border-radius:14px; padding:10px 16px; box-sizing:border-box; }
@@ -57,6 +59,7 @@
     <div id="clock"><div class="time" id="time"></div><div class="date" id="date"></div></div>
   </div>
   <div id="sweep"></div>
+  <div id="waiting"></div>
   <div id="envs"></div>
   <div class="trackers" id="trackers"></div>
   <div id="foot"></div>
@@ -76,7 +79,7 @@ var DATA = {
     { name:"Fast Food",      icon:"🍔", cap:600,  spent:1029.60, note:"One planned family night a week + emergencies" },
     { name:"Restaurants",    icon:"🍽️", cap:200,  spent:14.15,   note:"Real sit-down meals — protected from fast-food creep" },
     { name:"Gas Station Runs", icon:"⛽", cap:40, spent:69.00, est:true, note:"Water & snacks from home (Oct figure is an estimate)" },
-    { name:"Blow Money — Jae", icon:"🎧", cap:200, spent:592.26, note:"October was cruise month — the exception, not the pace" }
+    { name:"Fun Money", icon:"🎧", cap:200, spent:592.26, note:"October was cruise month — the exception, not the pace" }
   ],
   trackers: [
     { name:"Sports (no cap — protected)", val:"$945", note:"October actual. Canes draft runs ~$300/mo year-round" },
@@ -125,6 +128,10 @@ function render(){
     '<div class="sname">💰 The Payday Sweep — ' + money(sw.medical + sw.sinking) + '</div>' +
     '<div class="sval">' + sw.note + '</div>';
 
+  var w = DATA.waiting;
+  var wel = document.getElementById("waiting");
+  if (w && w.count > 0) { wel.style.display = "block"; wel.innerHTML = "⏳ " + esc(w.label); }
+  else { wel.style.display = "none"; }
   var html = "";
   for (var i=0; i<DATA.envelopes.length; i++){
     var e = DATA.envelopes[i];
@@ -132,7 +139,9 @@ function render(){
     var left = e.cap - e.spent;
     var cls = pct >= 100 ? "over" : (pct > DATA.monthFraction*100 + 10 ? "warn" : "ok");
     var pend = e.pendingSpent || 0;
-    var settledPct = Math.round((e.spent - pend) / e.cap * 100);
+    var est = e.estSpent || 0;
+    var settledPct = Math.round((e.spent - est) / e.cap * 100);
+    var estPct = Math.round(e.spent / e.cap * 100);
     var width = Math.min(pct, 100);
     var pendWidth = Math.max(Math.min(pct,100) - Math.min(settledPct,100), 0);
     var leftTxt = left >= 0
@@ -141,9 +150,9 @@ function render(){
     var hasChg = e.charges && e.charges.length;
     html += '<div class="env' + (hasChg ? ' tap' : '') + '"' + (hasChg ? ' onclick="toggleChg(\'env' + i + '\')"' : '') + '><div class="row1"><div class="name">' + e.icon + ' ' + e.name + '</div>' +
       '<div class="left">' + leftTxt + '</div></div>' +
-      '<div class="meta">Spent ' + money2(e.spent) + (e.est ? ' (est.)' : '') + ' — ' + pct + '% of envelope' + (pend > 0 ? ' · incl. ' + money2(pend) + ' pending' : '') + ' · ' + e.note + (hasChg ? ' · tap for charges' : '') + '</div>' +
+      '<div class="meta">Spent ' + money2(e.spent) + (e.est ? ' (est.)' : '') + ' — ' + pct + '% of envelope' + (est > 0 ? ' · incl. ' + money2(est) + ' estimated' : '') + (pend > 0 ? ' · ' + money2(pend) + ' pending' : '') + ' · ' + e.note + (hasChg ? ' · tap for charges' : '') + '</div>' +
       '<div class="bar"><div class="fill ' + cls + '" style="width:' + Math.min(settledPct,100) + '%"></div>' +
-      (pendWidth > 0 ? '<div class="fill pend ' + cls + '" style="left:' + Math.min(settledPct,100) + '%;width:' + pendWidth + '%"></div>' : '') +
+      (est > 0 ? '<div class="fill est ' + cls + '" style="left:' + Math.min(settledPct,100) + '%;width:' + Math.max(Math.min(estPct,100)-Math.min(settledPct,100),0) + '%"></div>' : '') +
       (DATA.monthFraction < 1 ? '<div class="pace" style="left:' + Math.round(DATA.monthFraction*100) + '%"></div>' : '') +
       '</div>' +
       (hasChg ? '<div class="charges" id="chg-env' + i + '">' + chargesHtml(e.charges) + '</div>' : '') +
@@ -160,7 +169,7 @@ function render(){
       '</div>';
   }
   document.getElementById("trackers").innerHTML = th;
-  document.getElementById("foot").innerHTML = DATA.updatedLabel + " · Bars turn yellow when spending runs ahead of the calendar, red at the cap. The white tick (live months) marks where the month has reached.";
+  document.getElementById("foot").innerHTML = DATA.updatedLabel + " · Solid = filed/confirmed, striped = estimated, waiting charges excluded. Yellow = ahead of calendar, red = at cap.";
 }
 
 function tick(){

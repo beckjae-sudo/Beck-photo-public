@@ -109,7 +109,7 @@ export interface PublicSiteConfig {
    *  describing the subject team's kit, so the number reader can tell
    *  our players from the opposing team. Managed next to the rosters. */
   team_descriptions: TeamDescriptionMap;
-  /** Splash top-bar archive label, e.g. "ARCHIVE / VOL. 02". */
+  /** Splash top-bar archive label, e.g. "ARCHIVE / VOL. 03". */
   splash_archive_label: string;
   /** Category-page overlines: sports categories vs the featured/misc one. */
   category_overline_sports: string;
@@ -194,7 +194,7 @@ export const DEFAULT_PUBLIC_CONFIG: PublicSiteConfig = {
   font_ui: "geist",
   rosters: {},
   team_descriptions: {},
-  splash_archive_label: "ARCHIVE / VOL. 02",
+  splash_archive_label: "ARCHIVE / VOL. 03",
   category_overline_sports: "SPORT ARCHIVE",
   category_overline_featured: "FEATURED ARCHIVE",
   about_heading: "About beck.photos",

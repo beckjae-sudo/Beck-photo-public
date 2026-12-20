@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Coffee, LayoutGrid, Search, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Coffee, Search, X } from "lucide-react";
 import SupportModal, { FundType } from "@/components/SupportModal";
 import AlbumCard from "@/components/AlbumCard";
 import { AlbumSummary, PublicSiteConfig, categorySlug, clampBrightness } from "@/lib/types";
@@ -61,7 +61,6 @@ export default function PublicHomeView({
 
   // Admin-set site-wide background brightness (0-100), from site config.
   const splashOpacity = clampBrightness(config.splash_brightness, 80) / 100;
-  const mosaicOpacity = clampBrightness(config.mosaic_brightness, 40) / 100;
 
   // Admin-set per-field typefaces (fall back to Geist on unknown keys)
   const ff = (key: unknown) => ({ fontFamily: `var(${fontVariableFor(key)})` });
@@ -125,22 +124,6 @@ export default function PublicHomeView({
       // ignore
     }
   };
-
-  // Mosaic background: deterministic base, shuffled once on the client
-  const baseMosaicPhotos = useMemo(() => {
-    const covers = albums
-      .filter((a) => Boolean(a.cover_url))
-      .map((a) => ({ url: a.cover_url, focal_point: a.focal_point }));
-    if (covers.length === 0) return [];
-    let tiles = [...covers];
-    while (tiles.length < 24) tiles = [...tiles, ...covers];
-    return tiles.slice(0, 24);
-  }, [albums]);
-
-  const [mosaicPhotos, setMosaicPhotos] = useState(baseMosaicPhotos);
-  useEffect(() => {
-    setMosaicPhotos(shuffleArray(baseMosaicPhotos));
-  }, [baseMosaicPhotos]);
 
   const latestCount =
     config.latest_count > 0 ? Math.min(50, Math.floor(config.latest_count)) : 3;
@@ -313,37 +296,6 @@ export default function PublicHomeView({
         className="min-h-screen bg-neutral-950 relative flex flex-col justify-between overflow-hidden"
         style={uiFont}
       >
-        {/* Mosaic backdrop */}
-        {mosaicPhotos.length > 0 && (
-          <div
-            className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
-            style={{ opacity: mosaicOpacity }}
-          >
-            <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-1 sm:gap-1.5 p-1 -rotate-1 scale-105 filter saturate-75 contrast-110">
-              {mosaicPhotos.map((item, idx) => (
-                <div
-                  key={`${item.url}-${idx}`}
-                  className={`rounded-xl overflow-hidden bg-neutral-900 border border-white/5 ${
-                    idx % 3 === 0 ? "aspect-4/3" : idx % 2 === 0 ? "aspect-square" : "aspect-3/4"
-                  }`}
-                >
-                  <img
-                    src={item.url}
-                    alt=""
-                    aria-hidden="true"
-                    className="w-full h-full object-cover"
-                    style={getFocalPointStyle(item.focal_point)}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-        <div className="pointer-events-none fixed inset-0 z-0 bg-radial from-transparent via-neutral-950/40 to-neutral-950/90" />
-        <div className="pointer-events-none fixed inset-0 z-0 bg-gradient-to-t from-neutral-950 via-transparent to-neutral-950/80" />
-
         <div className="relative z-10 flex flex-col min-h-screen bg-neutral-950">
           <header className="border-b border-neutral-800/80 sticky top-0 z-30 bg-neutral-950">
             <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
@@ -395,52 +347,168 @@ export default function PublicHomeView({
           </header>
 
           <main className="relative max-w-7xl mx-auto px-6 pt-10 pb-16 space-y-12 w-full">
-            {/* Hero */}
-            <div className="relative text-center space-y-4 max-w-3xl mx-auto px-6 py-8">
-              <p
-                className="relative text-[11px] sm:text-xs uppercase tracking-[0.45em] text-neutral-300 font-mono"
-                style={ff(config.font_badge)}
-              >
-                {config.badge_text}
-              </p>
-              <h1
-                className="relative text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight text-white"
-                style={ff(config.font_headline)}
-              >
-                {config.hero_headline}
-              </h1>
-              <p
-                className="relative text-sm sm:text-base text-neutral-300 max-w-xl mx-auto"
-                style={ff(config.font_description)}
-              >
-                {config.hero_description}
-              </p>
-              <p className="relative text-[11px] sm:text-xs font-mono tracking-wider text-neutral-400 pt-1">
-                Free high-resolution downloads — no account, no watermark
-              </p>
+            {/* Editorial hero — HIGHLIGHTS over a dimmed strip of recent covers */}
+            <div className="relative -mx-6 -mt-10 overflow-hidden px-6 pt-16 pb-14 text-center">
+              {latestAlbums.length > 0 && (
+                <div className="absolute inset-0 flex" aria-hidden="true">
+                  {latestAlbums.slice(0, 3).map((album) => (
+                    <img
+                      key={album.id}
+                      src={album.cover_url}
+                      alt=""
+                      aria-hidden="true"
+                      className="flex-1 w-1/3 h-full object-cover brightness-[0.42] saturate-[0.9]"
+                      style={getFocalPointStyle(album.focal_point)}
+                      loading="eager"
+                      decoding="async"
+                    />
+                  ))}
+                </div>
+              )}
+              <div
+                className="absolute inset-0 bg-gradient-to-b from-neutral-950/55 via-neutral-950/25 to-neutral-950 pointer-events-none"
+                aria-hidden="true"
+              />
+              <div className="relative space-y-4 max-w-3xl mx-auto">
+                <p
+                  className="text-xs uppercase tracking-[0.42em] text-neutral-200 font-mono"
+                  style={ff(config.font_badge)}
+                >
+                  {config.badge_text}
+                </p>
+                <h1
+                  className="text-[clamp(3rem,9vw,5.75rem)] leading-[1.02] font-black uppercase tracking-[-0.01em] text-white drop-shadow-[0_4px_30px_rgba(0,0,0,0.6)]"
+                  style={ff(config.font_headline)}
+                >
+                  {config.hero_headline}
+                </h1>
+                <p
+                  className="text-[19px] font-medium text-neutral-100 max-w-xl mx-auto"
+                  style={ff(config.font_description)}
+                >
+                  {config.hero_description}
+                </p>
+                <p className="inline-block border border-white/35 bg-black/45 backdrop-blur-sm rounded-full px-5 py-2 text-sm font-semibold text-neutral-100">
+                  Free high-resolution downloads · no account · no watermark
+                </p>
+              </div>
+            </div>
+
+            {/* Latest albums showcase / expandable All Albums */}
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-1">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <h2 className="text-[34px] font-extrabold tracking-tight text-white leading-none">
+                    {albumCategory
+                      ? albumCategory
+                      : showingFilteredOrAll
+                        ? "All Albums"
+                        : "Latest Albums"}
+                  </h2>
+                  {albumCategory && (
+                    <button
+                      type="button"
+                      onClick={() => setAlbumCategory(null)}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-neutral-900 border border-neutral-800 hover:border-neutral-600 text-[11px] font-mono text-neutral-300 hover:text-white transition cursor-pointer"
+                      aria-label={`Clear ${albumCategory} filter`}
+                    >
+                      <X size={11} />
+                      <span>Clear</span>
+                    </button>
+                  )}
+                </div>
+                <div className="flex items-center gap-4">
+                  <span className="text-sm text-neutral-500">
+                    Showing {displayedAlbums.length} of {albums.length}
+                  </span>
+                  {!isFiltering && albums.length > latestAlbums.length && (
+                    <button
+                      type="button"
+                      onClick={() => setShowAllAlbums((v) => !v)}
+                      aria-expanded={showAllAlbums}
+                      className="text-sm font-semibold text-neutral-100 hover:text-white border border-neutral-700 hover:border-neutral-400 rounded-full px-5 min-h-[44px] transition cursor-pointer bg-neutral-900"
+                    >
+                      {showAllAlbums ? "Show latest" : `View all ${albums.length}`}
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {albums.length > 0 && (
+                <div className="relative max-w-md">
+                  <Search
+                    size={15}
+                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-500 pointer-events-none"
+                  />
+                  <input
+                    type="search"
+                    value={albumSearch}
+                    onChange={(e) => setAlbumSearch(e.target.value)}
+                    placeholder="Search albums…"
+                    aria-label="Search albums"
+                    className="w-full min-h-[44px] rounded-xl bg-neutral-900 border border-neutral-800 focus:border-neutral-400 outline-none pl-10 pr-10 text-[15px] text-neutral-100 placeholder:text-neutral-500"
+                  />
+                  {albumSearch && (
+                    <button
+                      type="button"
+                      onClick={() => setAlbumSearch("")}
+                      aria-label="Clear search"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-neutral-400 hover:text-white cursor-pointer"
+                    >
+                      <X size={15} />
+                    </button>
+                  )}
+                </div>
+              )}
+
+              {displayedAlbums.length > 0 ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {displayedAlbums.map((album) => (
+                    <AlbumCard key={album.id} album={album} />
+                  ))}
+                </div>
+              ) : showingFilteredOrAll ? (
+                <div className="rounded-2xl border border-neutral-800 bg-neutral-900 p-10 text-center space-y-2">
+                  <p className="text-base font-semibold text-neutral-200">
+                    No albums match
+                  </p>
+                  <p className="text-xs text-neutral-400">
+                    Try a different search or category.
+                  </p>
+                </div>
+              ) : (
+                <div className="rounded-2xl border border-neutral-800 bg-neutral-900 p-10 text-center space-y-2">
+                  <p className="text-base font-semibold text-neutral-200">
+                    Galleries coming soon
+                  </p>
+                  <p className="text-xs text-neutral-400 max-w-md mx-auto">
+                    The public gallery list has not been configured yet. The site
+                    owner can choose which categories to share in the admin panel.
+                  </p>
+                </div>
+              )}
             </div>
 
             {/* Grouped categories — shown once for both filtering and archive navigation */}
             {groupedCategories.length > 0 && (
-              <section aria-label="Browse and filter by category" className="space-y-4">
+              <section aria-label="Browse and filter by category" className="space-y-5 border-t border-neutral-800/80 pt-10">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-2 text-xs font-mono tracking-widest text-neutral-400 uppercase">
-                    <LayoutGrid size={13} className="text-neutral-400" />
-                    <span>Browse by category</span>
-                  </div>
+                  <h2 className="text-[34px] font-extrabold tracking-tight text-white leading-none">
+                    Browse by Category
+                  </h2>
                   <div className="flex items-center gap-2">
                     {albumCategory !== null && (
                       <>
                         <button
                           type="button"
                           onClick={() => setAlbumCategory(null)}
-                          className="px-3 min-h-[36px] rounded-full border border-neutral-700 bg-neutral-900 hover:border-neutral-500 text-[11px] font-mono uppercase tracking-wider text-neutral-200 hover:text-white transition cursor-pointer"
+                          className="px-4 min-h-[40px] rounded-full border border-neutral-700 bg-neutral-900 hover:border-neutral-500 text-sm font-semibold text-neutral-200 hover:text-white transition cursor-pointer"
                         >
                           All categories
                         </button>
                         <Link
                           href={`/category/${categorySlug(albumCategory)}`}
-                          className="inline-flex items-center gap-1 px-3 min-h-[36px] rounded-full border border-neutral-700 bg-neutral-900 hover:border-neutral-500 text-[11px] font-mono uppercase tracking-wider text-neutral-200 hover:text-white transition"
+                          className="inline-flex items-center gap-1 px-4 min-h-[40px] rounded-full border border-neutral-700 bg-neutral-900 hover:border-neutral-500 text-sm font-semibold text-neutral-200 hover:text-white transition"
                         >
                           <span>Open archive</span>
                           <ArrowUpRight size={12} />
@@ -450,12 +518,12 @@ export default function PublicHomeView({
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-neutral-800/90 bg-neutral-950 p-4 sm:p-5 space-y-5">
+                <div className="space-y-4">
                   {groupedCategories.map((group) => (
-                    <div key={group.heading} className="space-y-2.5">
-                      <h2 className="text-[10px] font-mono font-bold tracking-[0.22em] text-neutral-500 uppercase">
+                    <div key={group.heading} className="flex flex-wrap items-center gap-x-5 gap-y-3">
+                      <h3 className="text-[15px] font-bold text-neutral-200 min-w-[110px]">
                         {group.heading}
-                      </h2>
+                      </h3>
                       <div
                         className="flex flex-wrap gap-2"
                         role="group"
@@ -467,7 +535,7 @@ export default function PublicHomeView({
                           return (
                             <div
                               key={item.raw}
-                              className={`inline-flex items-stretch rounded-xl border transition overflow-hidden ${
+                              className={`inline-flex items-stretch rounded-full border transition overflow-hidden ${
                                 isSelected
                                   ? "bg-neutral-100 text-black border-neutral-100"
                                   : "bg-neutral-900 text-neutral-200 border-neutral-800 hover:border-neutral-600"
@@ -480,10 +548,10 @@ export default function PublicHomeView({
                                 }
                                 aria-pressed={isSelected}
                                 title={`Filter by ${item.raw} (${count} ${count === 1 ? "album" : "albums"})`}
-                                className="px-3.5 py-2 min-h-[44px] text-left flex flex-col justify-center cursor-pointer"
+                                className="px-4 py-2 min-h-[44px] text-left flex flex-col justify-center cursor-pointer"
                               >
                                 <span
-                                  className={`text-xs font-mono uppercase tracking-wider whitespace-nowrap ${
+                                  className={`text-[15px] whitespace-nowrap ${
                                     isSelected
                                       ? "font-bold text-black"
                                       : "font-semibold text-neutral-100"
@@ -526,100 +594,6 @@ export default function PublicHomeView({
               </section>
             )}
 
-            {/* Latest albums showcase / expandable All Albums */}
-            <div className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-800/80 pb-3">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="text-xs font-mono tracking-widest text-neutral-400 uppercase">
-                    {albumCategory
-                      ? albumCategory
-                      : showingFilteredOrAll
-                        ? "All Albums"
-                        : "Latest Albums"}
-                  </span>
-                  {albumCategory && (
-                    <button
-                      type="button"
-                      onClick={() => setAlbumCategory(null)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-neutral-900 border border-neutral-800 hover:border-neutral-600 text-[11px] font-mono text-neutral-300 hover:text-white transition cursor-pointer"
-                      aria-label={`Clear ${albumCategory} filter`}
-                    >
-                      <X size={11} />
-                      <span>Clear</span>
-                    </button>
-                  )}
-                </div>
-                <div className="flex items-center gap-4">
-                  <span className="text-[11px] font-mono text-neutral-500">
-                    Showing {displayedAlbums.length} of {albums.length}
-                  </span>
-                  {!isFiltering && albums.length > latestAlbums.length && (
-                    <button
-                      type="button"
-                      onClick={() => setShowAllAlbums((v) => !v)}
-                      aria-expanded={showAllAlbums}
-                      className="text-[11px] font-mono tracking-widest uppercase text-neutral-200 hover:text-white border border-neutral-700 hover:border-neutral-400 rounded-full px-4 min-h-[40px] transition cursor-pointer bg-neutral-900"
-                    >
-                      {showAllAlbums ? "Show latest" : `View all ${albums.length}`}
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              {albums.length > 0 && (
-                <div className="relative max-w-md">
-                  <Search
-                    size={15}
-                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-500 pointer-events-none"
-                  />
-                  <input
-                    type="search"
-                    value={albumSearch}
-                    onChange={(e) => setAlbumSearch(e.target.value)}
-                    placeholder="Search albums…"
-                    aria-label="Search albums"
-                    className="w-full min-h-[44px] rounded-full bg-neutral-900 border border-neutral-800 focus:border-neutral-400 outline-none pl-10 pr-10 text-sm text-neutral-100 placeholder:text-neutral-500"
-                  />
-                  {albumSearch && (
-                    <button
-                      type="button"
-                      onClick={() => setAlbumSearch("")}
-                      aria-label="Clear search"
-                      className="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-neutral-400 hover:text-white cursor-pointer"
-                    >
-                      <X size={15} />
-                    </button>
-                  )}
-                </div>
-              )}
-
-              {displayedAlbums.length > 0 ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {displayedAlbums.map((album) => (
-                    <AlbumCard key={album.id} album={album} />
-                  ))}
-                </div>
-              ) : showingFilteredOrAll ? (
-                <div className="rounded-2xl border border-neutral-800 bg-neutral-900 p-10 text-center space-y-2">
-                  <p className="text-sm font-semibold text-neutral-200 font-mono uppercase tracking-wider">
-                    No albums match
-                  </p>
-                  <p className="text-xs text-neutral-400">
-                    Try a different search or category.
-                  </p>
-                </div>
-              ) : (
-                <div className="rounded-2xl border border-neutral-800 bg-neutral-900 p-10 text-center space-y-2">
-                  <p className="text-sm font-semibold text-neutral-200 font-mono uppercase tracking-wider">
-                    Galleries coming soon
-                  </p>
-                  <p className="text-xs text-neutral-400 max-w-md mx-auto">
-                    The public gallery list has not been configured yet. The site
-                    owner can choose which categories to share in the admin panel.
-                  </p>
-                </div>
-              )}
-            </div>
           </main>
 
           <footer className="border-t border-neutral-900 bg-neutral-950 mt-auto">

@@ -1,11 +1,11 @@
 {
  "monthLabel": "December 2026 — from BFBR (your filed batches + best-effort estimates)",
  "monthFraction": 0.677,
- "updatedLabel": "Filed through Dec 3 · 6 estimated · 27 waiting · updated Mon Dec 21, 7:57 AM",
+ "updatedLabel": "Filed through Dec 21 · 0 estimated · 0 waiting · updated Mon Dec 21, 10:44 AM",
  "waiting": {
-  "amount": 1544.58,
-  "count": 27,
-  "label": "Waiting on you: $1,544.58 / 27 charges — file them in BFBR and say “sync the wall”"
+  "amount": 0,
+  "count": 0,
+  "label": "Waiting on you: $0.00 / 0 charges — file them in BFBR and say “sync the wall”"
  },
  "sweep": {
   "medical": 250,
@@ -18,10 +18,10 @@
    "icon": "🛒",
    "cap": 2677,
    "capSource": "bfbr-plan",
-   "spent": 2512.88,
-   "solidSpent": 2319.23,
-   "estSpent": 193.65,
-   "pendingSpent": 739.92,
+   "spent": 2412.28,
+   "solidSpent": 2412.28,
+   "estSpent": 0,
+   "pendingSpent": 639.32,
    "note": "Aldi-first; Food Lion list-only fill-ins",
    "charges": [
     {
@@ -44,20 +44,6 @@
      "e": 0,
      "n": "Publix",
      "p": 0
-    },
-    {
-     "a": 82.26,
-     "d": "2026-12-18",
-     "e": 1,
-     "n": "Walmart",
-     "p": 1
-    },
-    {
-     "a": 18.34,
-     "d": "2026-12-18",
-     "e": 1,
-     "n": "Walmart",
-     "p": 1
     },
     {
      "a": 61.62,
@@ -83,7 +69,7 @@
     {
      "a": 30.15,
      "d": "2026-12-18",
-     "e": 1,
+     "e": 0,
      "n": "Dollar Tree",
      "p": 1
     },
@@ -97,7 +83,7 @@
     {
      "a": 62.9,
      "d": "2026-12-16",
-     "e": 1,
+     "e": 0,
      "n": "Harris Teeter Supermarkets",
      "p": 0
     },
@@ -191,6 +177,20 @@
      "e": 0,
      "n": "Walmart",
      "p": 0
+    },
+    {
+     "a": 36.95,
+     "d": "2026-12-07",
+     "e": 0,
+     "n": "Publix",
+     "p": 0
+    },
+    {
+     "a": 144.2,
+     "d": "2026-12-07",
+     "e": 0,
+     "n": "Target",
+     "p": 0
     }
    ]
   },
@@ -199,12 +199,33 @@
    "icon": "🍔",
    "cap": 987,
    "capSource": "bfbr-plan",
-   "spent": 372.78,
-   "solidSpent": 372.78,
+   "spent": 439.05,
+   "solidSpent": 439.05,
    "estSpent": 0,
-   "pendingSpent": 34.4,
-   "note": "One planned family night a week + emergencies (incl. coffee)",
+   "pendingSpent": 82.65,
+   "note": "One planned family night a week + emergencies (incl. coffee + gas station runs)",
    "charges": [
+    {
+     "a": 38,
+     "d": "2026-12-19",
+     "e": 0,
+     "n": "CREDIT TO DD ****2903",
+     "p": 1
+    },
+    {
+     "a": 5.89,
+     "d": "2026-12-19",
+     "e": 0,
+     "n": "Marathon",
+     "p": 1
+    },
+    {
+     "a": 4.36,
+     "d": "2026-12-18",
+     "e": 0,
+     "n": "Circle K",
+     "p": 1
+    },
     {
      "a": 2.94,
      "d": "2026-12-18",
@@ -225,6 +246,13 @@
      "e": 0,
      "n": "Chick-fil-A",
      "p": 1
+    },
+    {
+     "a": 5.07,
+     "d": "2026-12-16",
+     "e": 0,
+     "n": "sam's mart",
+     "p": 0
     },
     {
      "a": 3.49,
@@ -269,6 +297,13 @@
      "p": 0
     },
     {
+     "a": 8.92,
+     "d": "2026-12-14",
+     "e": 0,
+     "n": "Gas House",
+     "p": 0
+    },
+    {
      "a": 25.11,
      "d": "2026-12-14",
      "e": 0,
@@ -290,6 +325,13 @@
      "p": 0
     },
     {
+     "a": 1.7,
+     "d": "2026-12-14",
+     "e": 0,
+     "n": "Sheetz",
+     "p": 0
+    },
+    {
      "a": 36.99,
      "d": "2026-12-14",
      "e": 0,
@@ -301,6 +343,13 @@
      "d": "2026-12-14",
      "e": 0,
      "n": "Dunkin'",
+     "p": 0
+    },
+    {
+     "a": 2.33,
+     "d": "2026-12-14",
+     "e": 0,
+     "n": "Quality Mart",
      "p": 0
     },
     {
@@ -323,55 +372,6 @@
      "e": 0,
      "n": "SC *0038",
      "p": 1
-    },
-    {
-     "a": 14.83,
-     "d": "2026-12-11",
-     "e": 0,
-     "n": "Chick-fil-A",
-     "p": 0
-    },
-    {
-     "a": 16.53,
-     "d": "2026-12-11",
-     "e": 0,
-     "n": "Chick-fil-A",
-     "p": 0
-    },
-    {
-     "a": 8.06,
-     "d": "2026-12-10",
-     "e": 0,
-     "n": "Chick-fil-A",
-     "p": 0
-    },
-    {
-     "a": 10,
-     "d": "2026-12-09",
-     "e": 0,
-     "n": "Cash App",
-     "p": 0
-    },
-    {
-     "a": 3.49,
-     "d": "2026-12-08",
-     "e": 0,
-     "n": "Sc 10038 Charlotte",
-     "p": 0
-    },
-    {
-     "a": 5.41,
-     "d": "2026-12-07",
-     "e": 0,
-     "n": "Target",
-     "p": 0
-    },
-    {
-     "a": 5.78,
-     "d": "2026-12-07",
-     "e": 0,
-     "n": "Dunkin'",
-     "p": 0
     }
    ]
   },
@@ -380,12 +380,19 @@
    "icon": "🍽️",
    "cap": 210,
    "capSource": "bfbr-plan",
-   "spent": 65.27,
-   "solidSpent": 65.27,
+   "spent": 102.31,
+   "solidSpent": 102.31,
    "estSpent": 0,
-   "pendingSpent": 0,
+   "pendingSpent": 37.04,
    "note": "Real sit-down meals — protected from fast-food creep",
    "charges": [
+    {
+     "a": 37.04,
+     "d": "2026-12-18",
+     "e": 0,
+     "n": "LongHorn Steakhouse",
+     "p": 1
+    },
     {
      "a": 40.15,
      "d": "2026-12-07",
@@ -403,57 +410,37 @@
    ]
   },
   {
-   "name": "Gas Station Runs",
-   "icon": "⛽",
-   "cap": 100,
-   "capSource": "fallback",
-   "spent": 17.31,
-   "solidSpent": 12.95,
-   "estSpent": 4.36,
-   "pendingSpent": 4.36,
-   "note": "Water & snacks from home instead",
-   "charges": [
-    {
-     "a": 4.36,
-     "d": "2026-12-18",
-     "e": 1,
-     "n": "Circle K",
-     "p": 1
-    },
-    {
-     "a": 8.92,
-     "d": "2026-12-14",
-     "e": 0,
-     "n": "Gas House",
-     "p": 0
-    },
-    {
-     "a": 1.7,
-     "d": "2026-12-14",
-     "e": 0,
-     "n": "Sheetz",
-     "p": 0
-    },
-    {
-     "a": 2.33,
-     "d": "2026-12-14",
-     "e": 0,
-     "n": "Quality Mart",
-     "p": 0
-    }
-   ]
-  },
-  {
    "name": "Fun Money",
    "icon": "🎧",
    "cap": 284,
    "capSource": "bfbr-plan",
-   "spent": 30.28,
-   "solidSpent": 30.28,
+   "spent": 133.03,
+   "solidSpent": 133.03,
    "estSpent": 0,
-   "pendingSpent": 15.14,
+   "pendingSpent": 90.14,
    "note": "Combined envelope — $100 each",
    "charges": [
+    {
+     "a": 75,
+     "d": "2026-12-19",
+     "e": 0,
+     "n": "Venmo",
+     "p": 1
+    },
+    {
+     "a": 15.14,
+     "d": "2026-12-17",
+     "e": 0,
+     "n": "Amazon",
+     "p": 0
+    },
+    {
+     "a": 12.61,
+     "d": "2026-12-17",
+     "e": 0,
+     "n": "Amazon",
+     "p": 0
+    },
     {
      "a": 15.14,
      "d": "2026-12-16",
@@ -474,9 +461,23 @@
  "trackers": [
   {
    "name": "Entertainment",
-   "val": "$119",
+   "val": "$150",
    "note": "BFBR plan $131",
    "charges": [
+    {
+     "a": 3.24,
+     "d": "2026-12-19",
+     "e": 0,
+     "n": "Amazon",
+     "p": 1
+    },
+    {
+     "a": 27.89,
+     "d": "2026-12-16",
+     "e": 0,
+     "n": "Amazon",
+     "p": 1
+    },
     {
      "a": 43.4,
      "d": "2026-12-14",
@@ -495,15 +496,22 @@
   },
   {
    "name": "Gas & Fuel",
-   "val": "$292",
-   "note": "BFBR plan $686 · incl. $49 estimated",
+   "val": "$331",
+   "note": "BFBR plan $686",
    "charges": [
     {
      "a": 49.19,
      "d": "2026-12-18",
-     "e": 1,
+     "e": 0,
      "n": "Circle K",
      "p": 1
+    },
+    {
+     "a": 38.41,
+     "d": "2026-12-16",
+     "e": 0,
+     "n": "sam's mart",
+     "p": 0
     },
     {
      "a": 38.41,

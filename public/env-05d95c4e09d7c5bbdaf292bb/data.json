@@ -1,11 +1,11 @@
 {
  "monthLabel": "December 2026 — from BFBR (your filed batches + best-effort estimates)",
- "monthFraction": 0.677,
- "updatedLabel": "Filed through Dec 21 · 0 estimated · 0 waiting · updated Mon Dec 21, 10:44 AM",
+ "monthFraction": 0.71,
+ "updatedLabel": "Filed through Dec 19 · 2 estimated · 4 waiting · updated Tue Dec 22, 7:56 AM",
  "waiting": {
-  "amount": 0,
-  "count": 0,
-  "label": "Waiting on you: $0.00 / 0 charges — file them in BFBR and say “sync the wall”"
+  "amount": 146.65,
+  "count": 4,
+  "label": "Waiting on you: $146.65 / 4 charges — file them in BFBR and say “sync the wall”"
  },
  "sweep": {
   "medical": 250,
@@ -199,12 +199,26 @@
    "icon": "🍔",
    "cap": 987,
    "capSource": "bfbr-plan",
-   "spent": 439.05,
-   "solidSpent": 439.05,
-   "estSpent": 0,
-   "pendingSpent": 82.65,
+   "spent": 461.83,
+   "solidSpent": 451.28,
+   "estSpent": 10.55,
+   "pendingSpent": 105.43,
    "note": "One planned family night a week + emergencies (incl. coffee + gas station runs)",
    "charges": [
+    {
+     "a": 10.55,
+     "d": "2026-12-21",
+     "e": 1,
+     "n": "Shell",
+     "p": 1
+    },
+    {
+     "a": 12.23,
+     "d": "2026-12-21",
+     "e": 0,
+     "n": "McDonald's",
+     "p": 1
+    },
     {
      "a": 38,
      "d": "2026-12-19",
@@ -358,20 +372,6 @@
      "e": 0,
      "n": "Cash App",
      "p": 0
-    },
-    {
-     "a": 8.95,
-     "d": "2026-12-14",
-     "e": 0,
-     "n": "McDonald's",
-     "p": 0
-    },
-    {
-     "a": 3.49,
-     "d": "2026-12-13",
-     "e": 0,
-     "n": "SC *0038",
-     "p": 1
     }
    ]
   },
@@ -496,9 +496,16 @@
   },
   {
    "name": "Gas & Fuel",
-   "val": "$331",
-   "note": "BFBR plan $686",
+   "val": "$365",
+   "note": "BFBR plan $686 · incl. $34 estimated",
    "charges": [
+    {
+     "a": 33.86,
+     "d": "2026-12-21",
+     "e": 1,
+     "n": "Shell",
+     "p": 1
+    },
     {
      "a": 49.19,
      "d": "2026-12-18",

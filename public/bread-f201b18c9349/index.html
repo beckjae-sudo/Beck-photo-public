@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Great Bread of Deliciousness Caper</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#1d1409;color:#fff8ec;
+       font-size:21px;line-height:1.5;padding:18px;max-width:640px;margin:0 auto}
+  h1{font-size:34px;line-height:1.2;text-align:center;color:#ffd98a}
+  h2{font-size:27px;color:#ffd98a;margin-top:0}
+  .card{background:#2e2010;border:2px solid #8a6a35;border-radius:16px;padding:20px;margin:16px 0}
+  .note{background:#fff8ec;color:#2e2010;border-radius:8px;padding:18px;font-style:italic;font-size:23px}
+  button{display:block;width:100%;padding:18px;margin:12px 0;font-size:23px;font-family:inherit;
+         background:#8a5a1d;color:#fff;border:2px solid #ffd98a;border-radius:14px;cursor:pointer}
+  button:active{background:#a86f24}
+  button.secondary{background:#3a2c17}
+  button.selected{background:#c98a2b;color:#1d1409;font-weight:bold}
+  button.matched{background:#2f6b33;color:#fff;opacity:.75}
+  input{width:100%;padding:16px;font-size:24px;border-radius:12px;border:2px solid #8a6a35;
+        background:#fff8ec;color:#1d1409;text-transform:uppercase;margin:10px 0}
+  .big{font-size:44px;text-align:center;font-weight:bold;color:#ffd98a;line-height:1.25}
+  .hint{background:#24351c;border:2px dashed #7fae5f;border-radius:12px;padding:14px;display:none}
+  .err{color:#ff9d8a;font-weight:bold;min-height:1.4em}
+  .small{font-size:18px;color:#e8d9bd}
+  .clue{background:#fff3d6;color:#2e2010;border-radius:12px;padding:18px;font-size:23px}
+  ul{padding-left:24px}
+
+  /* GM center-tablet mode */
+  .gm-wrap{max-width:1100px;margin:0 auto;text-align:center}
+  .gm-title{font-size:clamp(44px,9vw,96px);line-height:1.1;color:#ffd98a;margin:.3em 0}
+  .gm-sub{font-size:clamp(20px,3.5vw,32px);color:#e8d9bd}
+  .gm-note{font-size:clamp(30px,6vw,58px);line-height:1.35;font-style:italic;background:#fff8ec;color:#2e2010;border-radius:16px;padding:6vh 5vw;margin:4vh auto;max-width:1000px}
+  .gm-phase{font-size:clamp(34px,6.5vw,64px);color:#ffd98a;margin:.2em 0}
+  .gm-timer{font-size:clamp(90px,20vw,220px);font-weight:bold;line-height:1;color:#fff8ec;font-variant-numeric:tabular-nums}
+  .gm-timer.done{animation:gmpulse 1.6s ease-in-out infinite;color:#ffd98a}
+  @keyframes gmpulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .gm-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+  .gm-row button{width:auto;flex:1 1 120px;max-width:220px;margin:0;padding:16px 10px;font-size:22px}
+  .gm-nav{position:sticky;bottom:0;display:flex;gap:8px;background:#1d1409;padding:10px 0 4px;margin-top:18px}
+  .gm-nav button{flex:1;margin:0;padding:14px 6px;font-size:19px}
+  .gm-nav button.active{background:#c98a2b;color:#1d1409;font-weight:bold}
+  .gm-tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:20px 0}
+  .gm-tally button{margin:0;padding:22px 10px;font-size:26px;line-height:1.3}
+  .gm-count{display:block;font-size:64px;font-weight:bold;color:#ffd98a}
+  .gm-exit{opacity:.55;font-size:17px!important}
+  .tiles{margin:8px 0}
+  .tiles button{display:inline-block;width:auto;padding:12px 14px;margin:4px;font-size:24px}
+  .tiles button.used{opacity:.3}
+  .built{font-size:30px;letter-spacing:3px;text-align:center;color:#ffd98a;min-height:1.4em;font-weight:bold}
+  .resetlink{opacity:.5;font-size:16px!important;padding:10px!important}
+  .allclues{font-size:24px}
+  .allclues li{margin:14px 0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+"use strict";
+var REVEAL_ENC = "FgAFFgQebn4MJ3MyMydkDzY9KzsyITdzMis2dA4qITckPHpOTxs2Nzd0LTZzJC0zIGQ3NjIpPi1kLTIjNTc6ISFzOityICwgczYsNTwwZT46KycgITZ9cwQmdHN/Z2RlJjwhZREhIDMwZDYyJ2U9OmQxOzZlMTsxKyc2N350IT0yMDE+LWQyOzY3N3QIPD09IHI4ISMncy03JmQxNjJlMDE3LDc2ZTsgamUZNis8PSIgIXMtMzBkJzY2K3IjJTEwOyw8M2QPNiEqPy1kMjo9ZTMgZCYyISEhdCsrNnMxOzkhZSc8KnI5JSsqf2UzOiBlGTw3NjUqZSQyNnIgLTc2N2U9MmQtNjI3OzojZTIxKicgZCwnc6fSwGQ2PHMxOjFkMSQ8ZT0yZDE7NihyNysqODYhciE0ZTJzNzM6Nyo+czE9dCIqITAgcjVkJjw9IzcnNyw8PWUwMSIqITZlJjsqLDQ7MXUnZCIyPiB8Xk4SOzopN3QwLTZzIjsyMGg8IyA8PSoiczskNnQhMzYhPHIxPSBzPCtyICwgcyc3NzFoZRk8NzY1KmUgPywiJCEhczorJjtkMTs2ZTk9MCY7Nit+dCgsNScgNnQwLTZzKT01ImlzMis2dCckISEsNzBkLCdzLDx0MC02cys3NTYgICdlMDUjZSc7JCZ0MyomPyFyOisxcz8gMyIhZTAhMD82N2U8PWU6PTdlIDssICB+ZSc7IHIzLSMncyczM2QxOzIxcjwlIXM7ID4wZA8yPiAhczdlMSEkOTFpJj82JDwxNmUwMishemQEczUgJXQnNyY+JyF0NzE6PylyMTcmMiMgNnQrK3MnLTd0MyQqczE9dDAtNnM1MzowNyp/ZTM6IGUnOzc3MWQpOicxPjFkIz88MCB5IDAgJ2UhOiEgKTY2cjE3JjIjIDZ0DiohNyQ8dKbFx3MqPDg9ZSc7NzcxaGUkOywxPGQsIHMtPSNkPDwmZTk6KzJzOjFyIyU2cz0qJnQHJCAgLDd6ZA02czEnNy8gN3MxOjFkJzI0ZTs6ZDE7NmUiNSoxISppcjgrJDVzNjMyIWUyPSFyJyswPTdlOzo3LDc2aXI1KiFzJCQhdCYkMDhlMDEiKiE2ZTM6PSo9NmU/PTc2NjdlOj0pa3MHLTd0JiQnOzc9OyllJDI2cjwtNnMwKiQxNmUgJyogLWhlMj0hcj0wZSQyNnIxKTUnKmUzIGRyaWZ2cjYhJjImNjd0LCBzJCQhdCogJTY3cj0qZTona1heDiA9PSw0MTZlODY1JnQzJCcwLXIyNio+czE6MWQpOiUsPDNpNzw8KHIwKyohJCQrdKbFx3MxOjFkKj02ZSEkKzFzPSowOyA8cyQkIXQlJicmJD44PWU/PCo5PSoiczIxcrbE0XMyKzZ0KCA1J2UmPCFlITIrITspZT08MTd0KytzJy03dDAkMT8gfnQ3LDQ9IDZ0EC02cwYgISknfXMROjFkByEyMzcnZDc2IykzLWQqPXMxOjFkNzI3LD10NCw9PSA2dDAtNnMoOzoxMTZ/ZSY8IWUnITAxP2QsPXMxOjFkISE6MzcjJTxzMis2dDAtNnMxNzppNj02ICgxZDYyPzAmMWQsPXMxOjFkKTolLDwzZDc8PChyNyggMiEgNnQhMzYhPD06IWU2PzY3eGQkPTdlJjwhZRg2ICIxNjZ0cyY9ISoxNiFoMTwhJjhzIzssISFzJy03dDMsPTcqJXpOTxk2Kzw9IiAhcyQ8MGQPPCEhMzp+ZTU2MTE8ZDE7NmUQJiEkN3MjIDspZSc7IHIkJSsnITx+dDcgISUgcjAhNiA2NyZ0MCpzJy03dDAkMT8gcjgtLjZzMToxZCs8JyByMCEoMj0hNzBoZTI9IXIgLCA9czE6PTdlNTIoOzg9ZSA2MSY4ITZzJy03dDYgMj9lIyEhNic6Kjx0psXHczI6O2QkMCcwMzgoPHMwLTc1MDZzMjFyNyU3NyBrcgAsJCdzNTcmNyo9cyE3NSg2cyctN3QiLCEgMXI8JSs3fQ==";
+var CODES = { round2:"CRUMB", round3:"FOLD", skip:"SECONDS" };
+
+var PAIRS = {
+  keepers:{
+    name:"Lynne + James", title:"Keepers of the Table",
+    who:"You are Lynne and James, hosts of this house and Keepers of the Table. James: Andy will address rulings to you all night — your word on whether an alibi \u201Csounds right\u201D is final, and no homework comes with it. Lynne: you are the calm center, as always. Your phone opens and closes the final vote.",
+    secret:"Your secret (keep it until Andy asks): Lynne has a chrysalis situation going in the garage again, and James has been pretending not to know — while quietly checking on it himself.",
+    claim:"Where you say you were: at the kitchen table and the kitchen doorway (the dining-side doorway, facing the counter) the whole gift-opening. Lynne refilled her tea at the counter; James never left his chair. The pantry door is around the corner from the table — you cannot see it from your seats.",
+    intro:"Introduce yourselves as the Keepers, and give your ruling on the ransom note: does it sound right?",
+    puzzleType:"match",
+    puzzleTitle:"The Garden Match",
+    puzzleText:"No timer, Keepers. Tap a word on the left, then its partner on the right. Four pairs, nice and gentle.",
+    matchLeft:["Caterpillar","Chrysalis","Host plant","Flower"],
+    matchRight:["Butterfly","A quiet nap, then wings","Dinner for caterpillars","Bee visits"],
+    matchAnswer:{"Caterpillar":"Butterfly","Chrysalis":"A quiet nap, then wings","Host plant":"Dinner for caterpillars","Flower":"Bee visits"},
+    hint:"Caterpillars become butterflies. The chrysalis is the in-between nap. Host plants are the ones caterpillars eat. Flowers get bee visits.",
+    clue:"THE COUNTER-CHECK. Lynne set her tea down beside the Bread at 7:47 — it was there. James went for dessert plates at 7:55 — it was gone. The theft happened in those eight minutes. From the table you could see Jeromy and Jace by the tree the entire time; they never left the living room. And you saw Jae and Landon slip out the side door at 7:47 and come back in at 7:55, right as James stood up — outside for the whole window."
+  },
+  jeromy:{
+    name:"Jeromy + Jace", title:"The Obvious Suspects",
+    who:"You are Jeromy, card-table legend and prime suspect, and Jace, rightful owner of the Bread of Deliciousness — which makes you either the victim or the thief, and you are enjoying both. Jeromy: ham it up. Jace: hype your partner.",
+    secret:"Your secret (keep it until Andy asks): before gifts, the two of you snuck one tiny corner slice off the loaf. Jace could not wait; Jeromy covered for him. Yes, there are crumbs on Jace. No, that is not the theft.",
+    claim:"Where you say you were: by the tree in the living room the whole gift-opening, in plain sight of everybody. (And yes — there are crumbs on Jace. Ask us about them.)",
+    intro:"Introduce yourselves big. Jeromy, address the card-cheating accusation however you like. Jace, state what the Bread means to you.",
+    puzzleType:"hands",
+    puzzleTitle:"The Card Cheat's Arithmetic",
+    puzzleText:"Read each hand aloud like a sports announcer — that is part of it, Jeromy. Jace checks the math. Three hands were dealt tonight, and the dealer swears every hand totals exactly 21. Each hand has one card face down. Name all three face-down cards.",
+    hands:[[7,8],[9,4],[10,5]],
+    hint:"Hand one: 7+8=15, so the face-down card makes up the difference to 21. Same trick every hand — subtract the two showing cards from 21.",
+    clue:"THE TEN-SNEEZE SALUTE. At 7:52, right beside you in the living room, Cassie sneezed ten times in a row — you counted, everybody counted — with Jaden right there laughing. Cassie and Jaden were in the living room, not the kitchen, in the middle of the eight minutes. Also, through the wall the whole stretch, 7:49 to 7:54: a truck engine revving in the driveway, over and over. Somebody was out there with that truck the entire time."
+  },
+  jae:{
+    name:"Jae + Landon", title:"The Driveway Crew",
+    who:"You are Jae and Landon. Landon, this pair's puzzle is yours to lead — it speaks your language. Jae, your job is to ask good questions and let him drive.",
+    secret:"Your secret (keep it until Andy asks): during gifts, Landon let Jae sit in the truck and rev it. Jae has been grinning about it since. Neither of you is telling Jeromy.",
+    claim:"Where you say you were: you stepped out for some air at 7:47 and came back in at 7:55. That is all you are saying. For now.",
+    intro:"Introduce yourselves. Landon, one line about the truck. Jae, try to look innocent.",
+    puzzleType:"text",
+    puzzleTitle:"Firing Order",
+    puzzleText:"Landon, read these like a shop manual. Stamped on the truck's code plate: 4 - 18 - 9 - 22 - 5. Underneath, a smaller stamp: 3-1-18 = CAR. Turn each number into a letter the same way. Jae, you count the alphabet; Landon, you call the numbers. What five-letter word do you get? Type it.",
+    answer:["DRIVE"],
+    hint:"4=D. 18=R. 9=I. 22=V. 5=E. Something you two just did in the driveway.",
+    clue:"THE DRIVEWAY WATCH. You stepped out at 7:47 and came back in at 7:55, and from the driveway you could see both the kitchen side door and the front door the whole time. Neither one opened — not once, the full eight minutes. Nobody carried that Bread out of this house; it is hidden somewhere inside. And yes, the whole house heard that engine rev, 7:49 to 7:54. You were exactly where you say you were."
+  },
+  jennifer:{
+    name:"Jennifer + Jordan", title:"The Word Team",
+    who:"You are Jennifer, undefeated word-unscrambler, and Jordan. Jennifer, the puzzle is built for you. Jordan, your whereabouts during gifts are already the stuff of family legend.",
+    secret:"Your secret (keep it until Andy asks): earlier tonight the two of you peeked at one gift tag and re-taped it badly. You are both hoping nobody looks at that tape too closely.",
+    claim:"Where you say you were: Jennifer in the living room watching gifts, near the living-room doorway. Jordan in the bathroom. (One line, moving on — the table knows why.)",
+    intro:"Introduce yourselves. Jennifer, state your whereabouts. Jordan, one line only, tasteful, moving on.",
+    puzzleType:"scramble",
+    puzzleTitle:"The Great Unscramble",
+    puzzleText:"Jennifer, your arena. Unscramble all four. One of these words is hanging on the kitchen wall right now, in Grandma's handwriting — feel free to look.",
+    scrambles:[["YRREBWARTS","STRAWBERRY"],["SGNIRTSEOHS","SHOESTRINGS"],["SSENSUOICILED","DELICIOUSNESS"],["INORACAM","MACARONI"]],
+    hint:"Strawberry. Shoestrings. The Bread itself. And the recipe on the wall is for macaroni and cheese — that one is just the first word.",
+    clue:"THE RADIO MINUTE. The Braves replay reached the big call at 7:51 — bottom of the seventh — and every head in the house turned toward the TV for the replay. When the inning ended moments later, the ransom note was on the table. It appeared right after that 7:51 call, while nobody was looking at the table. Also, from the living-room doorway: James never left his chair, and Lynne never left the kitchen table and kitchen doorway. The Keepers were in sight the whole eight minutes."
+  },
+  cassie:{
+    name:"Cassie + Jaden", title:"The Laugh Track",
+    who:"You are Cassie — big laugh, ten-sneeze salute, giver of the Bread of Deliciousness every year — and Jaden. Cassie, your laugh is evidence tonight. Jaden, you are the legs and the eyes of this pair.",
+    secret:"Your secret (keep it until Andy asks): Cassie rigged one of her own silly-game prizes tonight so Jaden would win it, and Jaden knew. The fix was in.",
+    claim:"Where you say you were: in the living room for gift-opening. Cassie sneezed. Everybody heard. Jaden was right there.",
+    intro:"Introduce yourselves. Cassie, address the fact that you give the Bread every year. Jaden, back her up.",
+    puzzleType:"text",
+    puzzleTitle:"Count the Sneezes",
+    puzzleText:"Cassie, perform each burst if you must. Tonight's sneeze bursts went: 1 sneeze, then 2, then 4, then 7, then 11. The gaps grow by one each time. If the pattern holds, how many sneezes in the next burst? Type the number. Jaden, check her math.",
+    answer:["16","SIXTEEN"],
+    hint:"The gaps: 1 to 2 is +1, 2 to 4 is +2, 4 to 7 is +3, 7 to 11 is +4. So the next gap is +5. 11 + 5 = ?",
+    clue:"THE EMPTY BATHROOM. At 7:52, right as Cassie's ten-sneeze salute paused for breath — the truck outside idling quiet between revs — Cassie heard three small sneezes from the pantry, just around the corner. Small, floury-sounding sneezes, like somebody got a faceful of flour dust. Three. Not ten. Then at 7:53 Jaden tried the bathroom door: open, lights off, nobody in there. And on the way back, a little trail of crumbs from the kitchen counter to the pantry door. Whoever was in that pantry at 7:52, it was not Cassie — she was mid-salute in the living room."
+  }
+};
+
+var ORDER = ["keepers","jeromy","jae","jennifer","cassie"];
+var state = { pair:null, screen:"landing", vote:null, matchSel:null, matched:{},
+              scrBuilt:{}, scrUsed:{}, resetArmed:false };
+var SAVE_KEY = "bread-caper-v1";
+function saveState(){
+  try{
+    if(state.pair && ["round1","puzzle","clue","allclues","vote"].indexOf(state.screen)>=0){
+      localStorage.setItem(SAVE_KEY, JSON.stringify(
+        {pair:state.pair, screen:state.screen, vote:state.vote}));
+    }
+  }catch(e){}
+}
+function clearSave(){ try{ localStorage.removeItem(SAVE_KEY); }catch(e){} }
+function resetPhone(){
+  if(!state.resetArmed){ state.resetArmed=true; renderReset(); return; }
+  clearSave(); state.pair=null; state.vote=null; state.resetArmed=false; landing();
+}
+function renderReset(){
+  var el=document.getElementById("resetwrap");
+  if(el) el.innerHTML = state.resetArmed
+    ? "<button class='secondary resetlink' onclick='resetPhone()'>Tap again to reset this phone (clears saved progress)</button>"
+    : "<button class='secondary resetlink' onclick='resetPhone()'>Reset this phone</button>";
+}
+function resetHtml(){ return "<div id='resetwrap'></div>"; }
+var app = document.getElementById("app");
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function norm(s){return (s||"").toUpperCase().replace(/[^A-Z0-9]/g,"");}
+function render(html){ app.innerHTML = html; window.scrollTo(0,0); }
+
+function landing(){
+  state.screen="landing";
+  render("<h1>The Great Bread of<br>Deliciousness Caper</h1>"+
+    "<div class='card'><div class='note'>\u201CThe Bread is safe. It returns when this family admits who among you has been cheating at cards. You have until dessert. \u2014 The Crumb\u201D</div>"+
+    "<p>Ten players. Five pairs. Five phones. One loaf, missing since gift-opening.</p>"+
+    "<p class='small'>Pick your pair below. Andy runs the rounds out loud — do not advance until Andy gives your pair the word.</p></div>"+
+    ORDER.map(function(k){return "<button onclick=\"pickPair('"+k+"')\">"+esc(PAIRS[k].name)+"<br><span class='small'>"+esc(PAIRS[k].title)+"</span></button>";}).join("")+
+    "<button class='secondary' onclick='gmEnter()'>GM Screen (center tablet)<br><span class='small'>Andy's table display — no secrets here</span></button>"+
+    resetHtml());
+  renderReset();
+}
+function pickPair(k){ state.pair=k; state.vote=null; round1(); }
+function round1(){
+  var p=PAIRS[state.pair]; state.screen="round1"; saveState();
+  render("<h2>Round 1 — "+esc(p.name)+"</h2><div class='card'>"+
+    "<p>"+esc(p.who)+"</p><p><strong>"+esc(p.secret)+"</strong></p><p>"+esc(p.claim)+"</p>"+
+    "<p><em>When Andy calls on you:</em> "+esc(p.intro)+"</p></div>"+
+    "<div class='card'><p>When Andy announces the Round 2 word, type it here:</p>"+
+    "<input id='code' autocomplete='off' placeholder='ROUND 2 WORD'>"+
+    "<div class='err' id='err'></div>"+
+    "<button onclick=\"gate('round2')\">Open Round 2</button></div>"+
+    earlyExitHtml()+resetHtml());
+  renderReset();
+}
+function earlyExitHtml(){
+  return "<div class='card'><p class='small'>Running long? If Andy announces the early-exit word, type it here — every clue unlocks for the whole table:</p>"+
+    "<input id='skipcode' autocomplete='off' placeholder='EARLY-EXIT WORD'>"+
+    "<div class='err' id='err2'></div>"+
+    "<button class='secondary' onclick='skipPuzzle()'>Unlock all clues</button></div>";
+}
+function skipPuzzle(){
+  if(norm(document.getElementById("skipcode").value)===CODES.skip) allCluesScreen();
+  else { var e=document.getElementById("err2")||document.getElementById("err");
+         if(e) e.textContent="That is not Andy's early-exit word."; }
+}
+function allCluesScreen(){
+  state.screen="allclues"; saveState();
+  render("<h2>All five clues</h2><div class='card'><p>Andy called the early exit — every clue is on the table. Read them aloud, trade fast, then accuse.</p>"+
+    "<ul class='allclues'>"+ORDER.map(function(k){
+      return "<li><strong>"+esc(PAIRS[k].name)+":</strong> "+esc(PAIRS[k].clue)+"</li>";
+    }).join("")+"</ul></div>"+
+    "<div class='card'><p>When Andy announces the Round 3 word, type it here:</p>"+
+    "<input id='code' autocomplete='off' placeholder='ROUND 3 WORD'>"+
+    "<div class='err' id='err'></div>"+
+    "<button onclick=\"gate('round3')\">Open Round 3 — Accusations</button></div>"+resetHtml());
+  renderReset();
+}
+function gate(which){
+  var v=norm(document.getElementById("code").value);
+  if(v===CODES[which]){ if(which==="round2") puzzle(); else voteScreen(); }
+  else document.getElementById("err").textContent="That is not the word Andy gave. Listen for it and try again.";
+}
+function puzzle(){
+  var p=PAIRS[state.pair]; state.screen="puzzle"; state.matched={}; state.matchSel=null;
+  state.scrBuilt={}; state.scrUsed={}; saveState();
+  var body="";
+  if(p.puzzleType==="match"){
+    body="<p>Tap one on the left:</p>"+p.matchLeft.map(function(w){
+      return "<button class='secondary' id='L_"+norm(w)+"' onclick=\"matchPick('"+w.replace(/'/g,"\\'")+"')\">"+esc(w)+"</button>";}).join("")+
+      "<p>Then tap its partner:</p>"+p.matchRight.map(function(w){
+      return "<button class='secondary' id='R_"+norm(w)+"' onclick=\"matchTry('"+w.replace(/'/g,"\\'")+"')\">"+esc(w)+"</button>";}).join("");
+  } else if(p.puzzleType==="hands"){
+    body=p.hands.map(function(h,i){
+      return "<p class='big' style='font-size:32px'>Hand "+(i+1)+": "+h[0]+" + "+h[1]+" + ? = 21</p>"+
+        "<input id='hand"+i+"' autocomplete='off' inputmode='numeric' placeholder='FACE-DOWN CARD'>";}).join("")+
+      "<button onclick='checkHands()'>Check all three hands</button>";
+  } else if(p.puzzleType==="scramble"){
+    body=p.scrambles.map(function(s,i){
+      var tiles=s[0].split("").map(function(ch,j){
+        return "<button class='secondary' id='tile"+i+"_"+j+"' onclick='tileTap("+i+","+j+")'>"+ch+"</button>";
+      }).join("");
+      return "<p class='small' style='text-align:center'>Word "+(i+1)+" — tap the letters in order</p>"+
+        "<div class='built' id='built"+i+"'></div>"+
+        "<div class='tiles' style='text-align:center'>"+tiles+"</div>"+
+        "<button class='secondary' onclick='tileClear("+i+")'>Clear word "+(i+1)+"</button>";
+    }).join("")+
+      "<button onclick='checkScramble()'>Check all four</button>";
+  } else {
+    body="<input id='ans' autocomplete='off' placeholder='YOUR ANSWER'>"+
+      "<button onclick='checkAnswer()'>Check answer</button>";
+  }
+  render("<h2>Round 2 — "+esc(p.puzzleTitle)+"</h2><div class='card'><p>"+esc(p.puzzleText)+"</p>"+body+
+    "<div class='err' id='err'></div>"+
+    "<button class='secondary' onclick=\"document.getElementById('hint').style.display='block'\">We need a hint</button>"+
+    "<div class='hint' id='hint'>"+esc(p.hint)+"</div></div>"+
+    earlyExitHtml()+resetHtml());
+  renderReset();
+}
+function matchPick(w){
+  if(state.matched[w]) return;
+  state.matchSel=w;
+  PAIRS[state.pair].matchLeft.forEach(function(x){
+    var el=document.getElementById("L_"+norm(x));
+    if(el && !state.matched[x]) el.className = (x===w)?"selected":"secondary";
+  });
+}
+function matchTry(w){
+  var p=PAIRS[state.pair];
+  if(!state.matchSel){ document.getElementById("err").textContent="Tap a word on the left first."; return; }
+  if(p.matchAnswer[state.matchSel]===w){
+    state.matched[state.matchSel]=true;
+    document.getElementById("L_"+norm(state.matchSel)).className="matched";
+    document.getElementById("R_"+norm(w)).className="matched";
+    document.getElementById("err").textContent="";
+    state.matchSel=null;
+    if(Object.keys(state.matched).length===p.matchLeft.length) clueScreen();
+  } else {
+    document.getElementById("err").textContent="Not partners. Try another pairing — no penalty, Keepers.";
+  }
+}
+function checkAnswer(){
+  var p=PAIRS[state.pair], v=norm(document.getElementById("ans").value);
+  if(p.answer.indexOf(v)>=0) clueScreen();
+  else document.getElementById("err").textContent="Not quite. Talk it out and try again — or take the hint.";
+}
+function checkHands(){
+  var p=PAIRS[state.pair], ok=true;
+  p.hands.forEach(function(h,i){
+    if(norm(document.getElementById("hand"+i).value)!==String(21-h[0]-h[1])) ok=false;
+  });
+  if(ok) clueScreen();
+  else document.getElementById("err").textContent="One of those hands does not total 21. Announcer voice, recount — or take the hint.";
+}
+function tileTap(i,j){
+  var p=PAIRS[state.pair];
+  state.scrUsed[i]=state.scrUsed[i]||{};
+  if(state.scrUsed[i][j]) return;
+  state.scrUsed[i][j]=true;
+  state.scrBuilt[i]=(state.scrBuilt[i]||"")+p.scrambles[i][0].charAt(j);
+  document.getElementById("tile"+i+"_"+j).className="secondary used";
+  document.getElementById("built"+i).textContent=state.scrBuilt[i];
+}
+function tileClear(i){
+  var p=PAIRS[state.pair];
+  state.scrUsed[i]={}; state.scrBuilt[i]="";
+  document.getElementById("built"+i).textContent="";
+  for(var j=0;j<p.scrambles[i][0].length;j++)
+    document.getElementById("tile"+i+"_"+j).className="secondary";
+}
+function checkScramble(){
+  var p=PAIRS[state.pair], ok=true, wrong=[];
+  p.scrambles.forEach(function(s,i){
+    if(norm(state.scrBuilt[i]||"")!==s[1]){ ok=false; wrong.push(i+1); }
+  });
+  if(ok) clueScreen();
+  else document.getElementById("err").textContent="Word "+wrong.join(", ")+" is still scrambled. Clear it and tap again — the wall may help with one of them.";
+}
+function clueScreen(){
+  var p=PAIRS[state.pair]; state.screen="clue"; saveState();
+  render("<h2>Your clue, "+esc(p.name)+"</h2>"+
+    "<div class='clue'>"+esc(p.clue)+"</div>"+
+    "<div class='card'><p><strong>Trade it aloud.</strong> No pair can solve this alone. Tell the table what you know, and ask the other pairs what they know. Secrets may come out too — Andy will prompt you.</p>"+
+    "<p><em>Finished early?</em> Rehearse your cover story: where you were, minute by minute, and who can back you up. You will want it smooth when accusations start.</p>"+
+    "<p>When Andy announces the Round 3 word, type it here:</p>"+
+    "<input id='code' autocomplete='off' placeholder='ROUND 3 WORD'>"+
+    "<div class='err' id='err'></div>"+
+    "<button onclick=\"gate('round3')\">Open Round 3 — Accusations</button></div>"+
+    earlyExitHtml()+resetHtml());
+  renderReset();
+}
+function voteScreen(){
+  state.screen="vote"; saveState();
+  var keepersNote = state.pair==="keepers"
+    ? "<p><strong>Keepers:</strong> lock in your own vote FIRST, before you hear anyone else's. Then each pair reads their vote aloud and you tally.</p>"
+    : "<p>When Andy calls on you, read your vote aloud to the Keepers — they tally. (Keepers vote first, before hearing yours.)</p>";
+  render("<h2>Round 3 — The Accusation</h2><div class='card'>"+
+    "<p>Your pair gets 60 seconds to accuse, out loud, when Andy calls on you. Then tap the pair you accuse and show your screen big.</p>"+keepersNote+"</div>"+
+    ORDER.filter(function(k){return k!==state.pair;}).map(function(k){
+      return "<button class='secondary' id='V_"+k+"' onclick=\"castVote('"+k+"')\">We accuse "+esc(PAIRS[k].name)+"</button>";}).join("")+
+    "<div id='voteshow'></div>"+
+    "<div class='card'><p class='small'>After the Keepers tally every pair's vote, Andy will give the reveal word. Type it here:</p>"+
+    "<input id='revealcode' autocomplete='off' placeholder='REVEAL WORD'>"+
+    "<div class='err' id='err'></div>"+
+    "<button onclick='tryReveal()'>Reveal</button></div>"+resetHtml());
+  renderReset();
+  if(state.vote) castVote(state.vote);
+}
+function castVote(k){
+  state.vote=k; saveState();
+  ORDER.forEach(function(x){ var el=document.getElementById("V_"+x); if(el) el.className=(x===k)?"selected":"secondary"; });
+  document.getElementById("voteshow").innerHTML="<div class='card'><p class='small' style='text-align:center'>"+esc(PAIRS[state.pair].name)+" accuse</p><p class='big'>"+esc(PAIRS[k].name)+"</p><p class='small' style='text-align:center'>Show this to the Keepers.</p></div>";
+}
+function tryReveal(){
+  var key=norm(document.getElementById("revealcode").value);
+  if(!key){ document.getElementById("err").textContent="Type Andy's reveal word first."; return; }
+  try{
+    var raw=atob(REVEAL_ENC), out="";
+    for(var i=0;i<raw.length;i++) out+=String.fromCharCode(raw.charCodeAt(i)^key.charCodeAt(i%key.length));
+    if(out.indexOf("REVEAL::")!==0) throw new Error("bad key");
+    var text=out.substring(8);
+    render("<h1>The Reveal</h1><div class='card'>"+
+      text.split("\n\n").map(function(par){return "<p>"+esc(par)+"</p>";}).join("")+
+      "</div><p class='small' style='text-align:center'>Merry Christmas. Now — who deals?</p>");
+  }catch(e){
+    document.getElementById("err").textContent="That word does not open it. Wait for Andy's reveal word.";
+  }
+}
+
+/* ===== GM center-tablet mode: neutral shared display only ===== */
+var GM_PHASES = [
+  {name:"The Hook", mins:3},
+  {name:"Round 1 — Introductions", mins:7},
+  {name:"Round 2 — Puzzles", mins:8},
+  {name:"Round 2 — Trading", mins:14},
+  {name:"Round 3 — Accusations", mins:7},
+  {name:"Vote, Reveal & Dessert", mins:10}
+];
+var gm = { view:"title", phase:0, remain:180, running:false, tick:null, cast:0, tallyStage:"count", tallyArmed:false, showTimer:true,
+           tally:{}, wakeLock:null, exitArmed:false };
+ORDER.forEach(function(k){ gm.tally[k]=0; });
+
+function gmWake(){
+  try{
+    if(navigator.wakeLock && !gm.wakeLock){
+      navigator.wakeLock.request("screen").then(function(w){
+        gm.wakeLock=w;
+        w.addEventListener("release",function(){ gm.wakeLock=null; });
+      }).catch(function(){});
+    }
+  }catch(e){}
+}
+document.addEventListener("visibilitychange",function(){
+  if(document.visibilityState==="visible" && state.screen.indexOf("gm")===0) gmWake();
+});
+
+function gmEnter(){ gm.view="title"; gm.exitArmed=false; gmWake(); gmRender(); }
+function gmNav(view){ gm.view=view; gm.exitArmed=false; gmRender(); }
+function gmExit(){
+  if(!gm.exitArmed){ gm.exitArmed=true; gmRender(); return; }
+  gmStopTimer();
+  if(gm.wakeLock){ try{gm.wakeLock.release();}catch(e){} gm.wakeLock=null; }
+  landing();
+}
+function gmNavHtml(){
+  var views=[["title","Title"],["note","Ransom Note"],["phase","Phase + Timer"],["tally","Vote Tally"]];
+  return "<div class='gm-nav'>"+views.map(function(v){
+    return "<button class='"+(gm.view===v[0]?"active":"secondary")+"' onclick=\"gmNav('"+v[0]+"')\">"+v[1]+"</button>";
+  }).join("")+
+  "<button class='secondary gm-exit' onclick='gmExit()'>"+(gm.exitArmed?"Tap again to exit GM":"Exit GM")+"</button></div>";
+}
+function gmRender(){
+  state.screen="gm-"+gm.view;
+  var body="";
+  if(gm.view==="title"){
+    body="<div class='gm-title'>The Great Bread of<br>Deliciousness Caper</div>"+
+      "<p class='gm-sub'>Ten players. Five pairs. One loaf, missing since gift-opening.</p>"+
+      "<p class='gm-sub'>Andy is running the rounds — listen for your pair.</p>";
+  } else if(gm.view==="note"){
+    body="<div class='gm-phase'>The Ransom Note</div>"+
+      "<div class='gm-note'>&ldquo;The Bread is safe. It returns when this family admits who among you has been cheating at cards. You have until dessert. &mdash; The Crumb&rdquo;</div>";
+  } else if(gm.view==="phase"){
+    var mm=Math.floor(gm.remain/60), ss=gm.remain%60;
+    body="<div class='gm-phase'>"+esc(GM_PHASES[gm.phase].name)+"</div>"+
+      (gm.showTimer
+        ? "<div class='gm-timer"+(gm.remain===0?" done":"")+"' id='gmtimer'>"+mm+":"+(ss<10?"0":"")+ss+"</div>"+
+          "<p class='gm-sub'>Andy's pacing clock — Keepers, your pair is untimed. Nobody rush.</p>"
+        : "<p class='gm-sub'>Andy's pacing clock is tucked away. Listen for Andy's voice.</p>")+
+      "<div class='gm-row'>"+GM_PHASES.map(function(ph,i){
+        return "<button class='"+(i===gm.phase?"selected":"secondary")+"' onclick='gmSetPhase("+i+")'>"+esc(ph.name.split(" — ")[0])+"<br><span class='small'>"+ph.mins+" min</span></button>";
+      }).join("")+"</div>"+
+      "<div class='gm-row'>"+
+      "<button class='secondary' onclick='gmAdjust(-60)'>&minus;1 min</button>"+
+      "<button onclick='gmToggleTimer()'>"+(gm.running?"Pause":"Start")+"</button>"+
+      "<button class='secondary' onclick='gmAdjust(60)'>+1 min</button>"+
+      "<button class='secondary' onclick='gmResetTimer()'>Reset</button>"+
+      "<button class='secondary' onclick='gmNextPhase()'>Next Phase &rarr;</button>"+
+      "<button class='secondary' onclick='gmToggleClock()'>"+(gm.showTimer?"Hide clock":"Show clock")+"</button></div>";
+  } else if(gm.view==="tally" && gm.tallyStage==="count"){
+    body="<div class='gm-phase'>The Vote</div>"+
+      "<p class='gm-sub'>Keepers vote first. Then each pair reads their vote aloud.</p>"+
+      "<div class='gm-timer'>"+gm.cast+" / 5</div>"+
+      "<p class='gm-sub'>Votes cast — totals stay hidden until Andy's cue.</p>"+
+      "<div class='gm-row'>"+
+      "<button onclick='gmCast()'>A vote is in</button>"+
+      "<button class='secondary' onclick='gmUncast()'>Undo</button></div>"+
+      "<div class='gm-row'><button class='secondary' onclick='gmRevealTotals()'>"+
+      (gm.tallyArmed?"Andy cued it — tap again to show totals":"Andy cue: reveal totals")+
+      "</button></div>";
+  } else if(gm.view==="tally"){
+    body="<div class='gm-phase'>The Tally</div>"+
+      "<p class='gm-sub'>Keepers: tap a pair for each vote read aloud.</p>"+
+      "<div class='gm-tally'>"+ORDER.map(function(k){
+        return "<button class='secondary' onclick=\"gmVote('"+k+"')\">"+esc(PAIRS[k].name)+
+               "<span class='gm-count'>"+gm.tally[k]+"</span></button>";
+      }).join("")+"</div>"+
+      "<div class='gm-row'><button class='secondary' onclick='gmResetTally()'>Reset tally</button></div>";
+  }
+  render("<div class='gm-wrap'>"+body+gmNavHtml()+"</div>");
+}
+function gmSetPhase(i){ gm.phase=i; gm.remain=GM_PHASES[i].mins*60; gmStopTimer(); gmRender(); }
+function gmNextPhase(){ if(gm.phase<GM_PHASES.length-1) gmSetPhase(gm.phase+1); }
+function gmAdjust(sec){ gm.remain=Math.max(0,gm.remain+sec); gmRender(); }
+function gmResetTimer(){ gmStopTimer(); gm.remain=GM_PHASES[gm.phase].mins*60; gmRender(); }
+function gmStopTimer(){ gm.running=false; if(gm.tick){ clearInterval(gm.tick); gm.tick=null; } }
+function gmToggleTimer(){
+  if(gm.running){ gmStopTimer(); gmRender(); return; }
+  if(gm.remain===0) gm.remain=GM_PHASES[gm.phase].mins*60;
+  gm.running=true;
+  gm.tick=setInterval(function(){
+    if(gm.remain>0){ gm.remain--; }
+    if(gm.remain===0){ gmStopTimer(); }
+    if(state.screen==="gm-phase") gmRender();
+  },1000);
+  gmRender();
+}
+function gmVote(k){ gm.tally[k]++; gmRender(); }
+function gmCast(){ if(gm.cast<5) gm.cast++; gmRender(); }
+function gmUncast(){ if(gm.cast>0) gm.cast--; gmRender(); }
+function gmRevealTotals(){
+  if(!gm.tallyArmed){ gm.tallyArmed=true; gmRender(); return; }
+  gm.tallyStage="totals"; gm.tallyArmed=false; gmRender();
+}
+function gmToggleClock(){ gm.showTimer=!gm.showTimer; gmRender(); }
+function gmResetTally(){
+  ORDER.forEach(function(k){ gm.tally[k]=0; });
+  gm.cast=0; gm.tallyStage="count"; gm.tallyArmed=false; gmRender();
+}
+
+(function restore(){
+  try{
+    var saved=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");
+    if(saved && PAIRS[saved.pair]){
+      state.pair=saved.pair; state.vote=saved.vote||null;
+      if(saved.screen==="round1") return round1();
+      if(saved.screen==="puzzle") return puzzle();
+      if(saved.screen==="clue") return clueScreen();
+      if(saved.screen==="allclues") return allCluesScreen();
+      if(saved.screen==="vote") return voteScreen();
+    }
+  }catch(e){}
+  landing();
+})();
+</script>
+</body>
+</html>

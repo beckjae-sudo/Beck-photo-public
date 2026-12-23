@@ -1,7 +1,7 @@
 {
  "monthLabel": "December 2026 — from BFBR (your filed batches + best-effort estimates)",
  "monthFraction": 0.742,
- "updatedLabel": "Filed through Dec 20 · 0 estimated · 3 waiting · updated Wed Dec 23, 9:04 AM",
+ "updatedLabel": "Filed through Dec 20 · 0 estimated · 3 waiting · updated Wed Dec 23, 9:05 AM",
  "waiting": {
   "amount": 884,
   "count": 3,
@@ -654,6 +654,12 @@
      "p": 0
     }
    ]
+  },
+  {
+   "name": "XMAS",
+   "val": "80%",
+   "note": "of $3,200 December max",
+   "charges": []
   }
  ]
 }

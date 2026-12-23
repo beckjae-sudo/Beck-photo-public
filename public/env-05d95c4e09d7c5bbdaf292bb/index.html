@@ -42,6 +42,7 @@
   #sweep { background:#16281e; border:1px solid #2fbf71; border-radius:14px; padding:11px 16px; margin-bottom:11px; }
   #sweep .sname { font-size:19px; font-weight:700; color:#8fe3b5; }
   #sweep .sval { font-size:15px; color:#cfe8d8; margin-top:2px; }
+  #asof { font-size:15px; font-weight:700; color:#f2b134; margin:2px 0 10px 2px; }
   #foot { font-size:12.5px; color:#7d8f9c; text-align:center; padding:2px 0 6px 0; }
   .charges { display:none; margin-top:9px; border-top:1px solid #2a343f; padding-top:6px; }
   .charges .cline { overflow:hidden; font-size:15px; padding:3px 0; color:#dbe6ee; }
@@ -58,6 +59,7 @@
     <div id="title">Beck Family Envelopes<span class="sub" id="subtitle"></span></div>
     <div id="clock"><div class="time" id="time"></div><div class="date" id="date"></div></div>
   </div>
+  <div id="asof"></div>
   <div id="sweep"></div>
   <div id="waiting"></div>
   <div id="envs"></div>
@@ -123,6 +125,8 @@ function toggleChg(key){
 function render(){
   openChg = null;
   document.getElementById("subtitle").innerHTML = DATA.monthLabel;
+  var _u = DATA.updatedLabel || ""; var _i = _u.indexOf("updated ");
+  document.getElementById("asof").innerHTML = "Accurate as of " + (_i >= 0 ? _u.slice(_i + 8) : _u);
   var sw = DATA.sweep;
   document.getElementById("sweep").innerHTML =
     '<div class="sname">💰 The Payday Sweep — ' + money(sw.medical + sw.sinking) + '</div>' +

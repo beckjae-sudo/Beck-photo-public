@@ -448,7 +448,7 @@ function gmRender(){
       }).join("")+"</div>"+
       "<div class='gm-row'><button class='secondary' onclick='gmResetTally()'>Reset tally</button></div>";
   }
-  render("<div class='gm-wrap'>"+body+gmNavHtml()+"</div>");
+  var sy=window.scrollY; render("<div class='gm-wrap'>"+body+gmNavHtml()+"</div>"); window.scrollTo(0,sy);
 }
 function gmSetPhase(i){ gm.phase=i; gm.remain=GM_PHASES[i].mins*60; gmStopTimer(); gmRender(); }
 function gmNextPhase(){ if(gm.phase<GM_PHASES.length-1) gmSetPhase(gm.phase+1); }
@@ -461,8 +461,10 @@ function gmToggleTimer(){
   gm.running=true;
   gm.tick=setInterval(function(){
     if(gm.remain>0){ gm.remain--; }
-    if(gm.remain===0){ gmStopTimer(); }
-    if(state.screen==="gm-phase") gmRender();
+    if(gm.remain===0){ gmStopTimer(); if(state.screen==="gm-phase") gmRender(); return; }
+    var el=document.getElementById('gmtimer');
+    if(el){ var mm=Math.floor(gm.remain/60), ss=gm.remain%60;
+      el.textContent=mm+":"+(ss<10?"0":"")+ss; }
   },1000);
   gmRender();
 }

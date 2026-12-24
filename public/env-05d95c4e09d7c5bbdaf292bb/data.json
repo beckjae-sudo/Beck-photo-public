@@ -1,7 +1,7 @@
 {
  "monthLabel": "December 2026 — from BFBR (your filed batches + best-effort estimates)",
- "monthFraction": 0.742,
- "updatedLabel": "Filed through Dec 20 · 0 estimated · 3 waiting · updated Wed Dec 23, 9:05 AM",
+ "monthFraction": 0.774,
+ "updatedLabel": "Filed through Dec 20 · 0 estimated · 3 waiting · updated Thu Dec 24, 10:46 AM",
  "waiting": {
   "amount": 884,
   "count": 3,
@@ -18,12 +18,19 @@
    "icon": "🛒",
    "cap": 2677,
    "capSource": "bfbr-plan",
-   "spent": 2586.91,
-   "solidSpent": 2586.91,
+   "spent": 2647.17,
+   "solidSpent": 2647.17,
    "estSpent": 0,
-   "pendingSpent": 335.1,
+   "pendingSpent": 395.36,
    "note": "Aldi-first; Food Lion list-only fill-ins",
    "charges": [
+    {
+     "a": 60.26,
+     "d": "2026-12-23",
+     "e": 0,
+     "n": "Walmart",
+     "p": 1
+    },
     {
      "a": 26.62,
      "d": "2026-12-22",
@@ -184,13 +191,6 @@
      "e": 0,
      "n": "Food Lion",
      "p": 0
-    },
-    {
-     "a": 62.98,
-     "d": "2026-12-09",
-     "e": 0,
-     "n": "Food Lion",
-     "p": 0
     }
    ]
   },
@@ -199,18 +199,39 @@
    "icon": "🍔",
    "cap": 987,
    "capSource": "bfbr-plan",
-   "spent": 635.41,
-   "solidSpent": 635.41,
+   "spent": 649.53,
+   "solidSpent": 649.53,
    "estSpent": 0,
-   "pendingSpent": 118.44,
+   "pendingSpent": 116.84,
    "note": "One planned family night a week + emergencies (incl. coffee + gas station runs)",
    "charges": [
+    {
+     "a": 10.63,
+     "d": "2026-12-23",
+     "e": 0,
+     "n": "Chick-fil-A",
+     "p": 1
+    },
     {
      "a": 18.62,
      "d": "2026-12-22",
      "e": 0,
      "n": "Chick-fil-A",
      "p": 1
+    },
+    {
+     "a": 3.49,
+     "d": "2026-12-22",
+     "e": 0,
+     "n": "Sc 10038 Charlotte",
+     "p": 0
+    },
+    {
+     "a": 12.23,
+     "d": "2026-12-22",
+     "e": 0,
+     "n": "McDonald's",
+     "p": 0
     },
     {
      "a": 38,
@@ -232,13 +253,6 @@
      "e": 0,
      "n": "Circle K",
      "p": 0
-    },
-    {
-     "a": 12.23,
-     "d": "2026-12-21",
-     "e": 0,
-     "n": "McDonald's",
-     "p": 1
     },
     {
      "a": 9.1,
@@ -357,20 +371,6 @@
      "d": "2026-12-14",
      "e": 0,
      "n": "Freddy's Frozen Custard & Steakburgers",
-     "p": 0
-    },
-    {
-     "a": 5.78,
-     "d": "2026-12-14",
-     "e": 0,
-     "n": "Dunkin'",
-     "p": 0
-    },
-    {
-     "a": 10.88,
-     "d": "2026-12-14",
-     "e": 0,
-     "n": "Hardee's",
      "p": 0
     }
    ]
@@ -657,7 +657,7 @@
   },
   {
    "name": "XMAS",
-   "val": "80%",
+   "val": "87%",
    "note": "of $3,200 December max",
    "charges": []
   }

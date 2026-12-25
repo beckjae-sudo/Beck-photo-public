@@ -1,11 +1,11 @@
 {
  "monthLabel": "December 2026 — from BFBR (your filed batches + best-effort estimates)",
- "monthFraction": 0.774,
- "updatedLabel": "Filed through Dec 20 · 0 estimated · 3 waiting · updated Thu Dec 24, 10:46 AM",
+ "monthFraction": 0.806,
+ "updatedLabel": "Filed through Dec 20 · 0 estimated · 5 waiting · updated Fri Dec 25, 12:16 PM",
  "waiting": {
-  "amount": 884,
-  "count": 3,
-  "label": "Waiting on you: $884.00 / 3 charges — file them in BFBR and say “sync the wall”"
+  "amount": 1012.24,
+  "count": 5,
+  "label": "Waiting on you: $1,012.24 / 5 charges — file them in BFBR and say “sync the wall”"
  },
  "sweep": {
   "medical": 250,
@@ -18,10 +18,10 @@
    "icon": "🛒",
    "cap": 2677,
    "capSource": "bfbr-plan",
-   "spent": 2647.17,
-   "solidSpent": 2647.17,
+   "spent": 2518.93,
+   "solidSpent": 2518.93,
    "estSpent": 0,
-   "pendingSpent": 395.36,
+   "pendingSpent": 267.12,
    "note": "Aldi-first; Food Lion list-only fill-ins",
    "charges": [
     {
@@ -29,20 +29,6 @@
      "d": "2026-12-23",
      "e": 0,
      "n": "Walmart",
-     "p": 1
-    },
-    {
-     "a": 26.62,
-     "d": "2026-12-22",
-     "e": 0,
-     "n": "Publix",
-     "p": 1
-    },
-    {
-     "a": 101.62,
-     "d": "2026-12-22",
-     "e": 0,
-     "n": "Publix",
      "p": 1
     },
     {
@@ -191,6 +177,20 @@
      "e": 0,
      "n": "Food Lion",
      "p": 0
+    },
+    {
+     "a": 62.98,
+     "d": "2026-12-09",
+     "e": 0,
+     "n": "Food Lion",
+     "p": 0
+    },
+    {
+     "a": 268.82,
+     "d": "2026-12-07",
+     "e": 0,
+     "n": "Walmart",
+     "p": 0
     }
    ]
   },
@@ -199,12 +199,26 @@
    "icon": "🍔",
    "cap": 987,
    "capSource": "bfbr-plan",
-   "spent": 649.53,
-   "solidSpent": 649.53,
+   "spent": 674.1,
+   "solidSpent": 674.1,
    "estSpent": 0,
-   "pendingSpent": 116.84,
+   "pendingSpent": 141.41,
    "note": "One planned family night a week + emergencies (incl. coffee + gas station runs)",
    "charges": [
+    {
+     "a": 11.77,
+     "d": "2026-12-24",
+     "e": 0,
+     "n": "Auntie Anne's",
+     "p": 1
+    },
+    {
+     "a": 12.8,
+     "d": "2026-12-24",
+     "e": 0,
+     "n": "Kingsway Mini Mart",
+     "p": 1
+    },
     {
      "a": 10.63,
      "d": "2026-12-23",
@@ -358,20 +372,6 @@
      "e": 0,
      "n": "Ara Campbellu Conc",
      "p": 0
-    },
-    {
-     "a": 8.92,
-     "d": "2026-12-14",
-     "e": 0,
-     "n": "Gas House",
-     "p": 0
-    },
-    {
-     "a": 25.11,
-     "d": "2026-12-14",
-     "e": 0,
-     "n": "Freddy's Frozen Custard & Steakburgers",
-     "p": 0
     }
    ]
   },
@@ -428,12 +428,19 @@
    "icon": "🎧",
    "cap": 284,
    "capSource": "bfbr-plan",
-   "spent": 216.16,
-   "solidSpent": 216.16,
+   "spent": 271.16,
+   "solidSpent": 271.16,
    "estSpent": 0,
    "pendingSpent": 94.46,
    "note": "Combined envelope — $100 each",
    "charges": [
+    {
+     "a": 55,
+     "d": "2026-12-23",
+     "e": 0,
+     "n": "Best Buy",
+     "p": 0
+    },
     {
      "a": 4.32,
      "d": "2026-12-22",
@@ -552,9 +559,16 @@
   },
   {
    "name": "Gas & Fuel",
-   "val": "$479",
+   "val": "$532",
    "note": "BFBR plan $686",
    "charges": [
+    {
+     "a": 52.91,
+     "d": "2026-12-24",
+     "e": 0,
+     "n": "Kingsway Mini Ma",
+     "p": 1
+    },
     {
      "a": 20.07,
      "d": "2026-12-22",
@@ -657,7 +671,7 @@
   },
   {
    "name": "XMAS",
-   "val": "87%",
+   "val": "97%",
    "note": "of $3,200 December max",
    "charges": []
   }

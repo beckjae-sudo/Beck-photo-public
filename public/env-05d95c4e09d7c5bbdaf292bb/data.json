@@ -1,7 +1,7 @@
 {
  "monthLabel": "December 2026 — from BFBR (your filed batches + best-effort estimates)",
- "monthFraction": 0.839,
- "updatedLabel": "Filed through Dec 20 · 0 estimated · 3 waiting · updated Sat Dec 26, 10:25 AM",
+ "monthFraction": 0.871,
+ "updatedLabel": "Filed through Dec 20 · 0 estimated · 3 waiting · updated Sun Dec 27, 10:08 AM",
  "waiting": {
   "amount": 884,
   "count": 3,
@@ -199,12 +199,19 @@
    "icon": "🍔",
    "cap": 987,
    "capSource": "bfbr-plan",
-   "spent": 674.1,
-   "solidSpent": 674.1,
+   "spent": 679.86,
+   "solidSpent": 679.86,
    "estSpent": 0,
-   "pendingSpent": 141.41,
+   "pendingSpent": 147.17,
    "note": "One planned family night a week + emergencies (incl. coffee + gas station runs)",
    "charges": [
+    {
+     "a": 5.76,
+     "d": "2026-12-26",
+     "e": 0,
+     "n": "Shell",
+     "p": 1
+    },
     {
      "a": 11.77,
      "d": "2026-12-24",
@@ -365,13 +372,6 @@
      "e": 0,
      "n": "Chick-fil-A",
      "p": 0
-    },
-    {
-     "a": 8,
-     "d": "2026-12-14",
-     "e": 0,
-     "n": "Ara Campbellu Conc",
-     "p": 0
     }
    ]
   },
@@ -380,12 +380,19 @@
    "icon": "🍽️",
    "cap": 210,
    "capSource": "bfbr-plan",
-   "spent": 178.56,
-   "solidSpent": 178.56,
+   "spent": 249.78,
+   "solidSpent": 249.78,
    "estSpent": 0,
-   "pendingSpent": 76.25,
+   "pendingSpent": 147.47,
    "note": "Real sit-down meals — protected from fast-food creep",
    "charges": [
+    {
+     "a": 71.22,
+     "d": "2026-12-26",
+     "e": 0,
+     "n": "Cagney's Kitchen",
+     "p": 1
+    },
     {
      "a": 39.21,
      "d": "2026-12-22",

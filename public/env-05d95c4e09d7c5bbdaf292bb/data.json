@@ -1,7 +1,7 @@
 {
  "monthLabel": "December 2026 — from BFBR (your filed batches + best-effort estimates)",
- "monthFraction": 0.871,
- "updatedLabel": "Filed through Dec 20 · 0 estimated · 3 waiting · updated Sun Dec 27, 10:08 AM",
+ "monthFraction": 0.935,
+ "updatedLabel": "Filed through Dec 20 · 0 estimated · 3 waiting · updated Tue Dec 29, 10:57 AM",
  "waiting": {
   "amount": 884,
   "count": 3,
@@ -18,12 +18,26 @@
    "icon": "🛒",
    "cap": 2677,
    "capSource": "bfbr-plan",
-   "spent": 2647.17,
-   "solidSpent": 2647.17,
+   "spent": 2880.39,
+   "solidSpent": 2880.39,
    "estSpent": 0,
-   "pendingSpent": 267.12,
+   "pendingSpent": 310.92,
    "note": "Aldi-first; Food Lion list-only fill-ins",
    "charges": [
+    {
+     "a": 43.8,
+     "d": "2026-12-28",
+     "e": 0,
+     "n": "Food Lion",
+     "p": 1
+    },
+    {
+     "a": 189.42,
+     "d": "2026-12-28",
+     "e": 0,
+     "n": "Food Lion",
+     "p": 0
+    },
     {
      "a": 26.62,
      "d": "2026-12-23",
@@ -177,20 +191,6 @@
      "e": 0,
      "n": "Food Lion",
      "p": 0
-    },
-    {
-     "a": 6.77,
-     "d": "2026-12-10",
-     "e": 0,
-     "n": "Dollar Tree",
-     "p": 0
-    },
-    {
-     "a": 155.92,
-     "d": "2026-12-10",
-     "e": 0,
-     "n": "Food Lion",
-     "p": 0
     }
    ]
   },
@@ -199,12 +199,33 @@
    "icon": "🍔",
    "cap": 987,
    "capSource": "bfbr-plan",
-   "spent": 679.86,
-   "solidSpent": 679.86,
+   "spent": 740.69,
+   "solidSpent": 740.69,
    "estSpent": 0,
-   "pendingSpent": 147.17,
+   "pendingSpent": 136.54,
    "note": "One planned family night a week + emergencies (incl. coffee + gas station runs)",
    "charges": [
+    {
+     "a": 18.62,
+     "d": "2026-12-28",
+     "e": 0,
+     "n": "Chick-fil-A",
+     "p": 0
+    },
+    {
+     "a": 42.21,
+     "d": "2026-12-28",
+     "e": 0,
+     "n": "Tony's Pizza",
+     "p": 0
+    },
+    {
+     "a": 10.63,
+     "d": "2026-12-28",
+     "e": 0,
+     "n": "Chick-fil-A",
+     "p": 0
+    },
     {
      "a": 5.76,
      "d": "2026-12-26",
@@ -224,13 +245,6 @@
      "d": "2026-12-24",
      "e": 0,
      "n": "Kingsway Mini Mart",
-     "p": 1
-    },
-    {
-     "a": 10.63,
-     "d": "2026-12-23",
-     "e": 0,
-     "n": "Chick-fil-A",
      "p": 1
     },
     {
@@ -358,20 +372,6 @@
      "e": 0,
      "n": "Chick-fil-A",
      "p": 1
-    },
-    {
-     "a": 20,
-     "d": "2026-12-14",
-     "e": 0,
-     "n": "Cash App",
-     "p": 0
-    },
-    {
-     "a": 34.68,
-     "d": "2026-12-14",
-     "e": 0,
-     "n": "Chick-fil-A",
-     "p": 0
     }
    ]
   },
@@ -380,12 +380,19 @@
    "icon": "🍽️",
    "cap": 210,
    "capSource": "bfbr-plan",
-   "spent": 249.78,
-   "solidSpent": 249.78,
+   "spent": 341,
+   "solidSpent": 341,
    "estSpent": 0,
    "pendingSpent": 147.47,
    "note": "Real sit-down meals — protected from fast-food creep",
    "charges": [
+    {
+     "a": 91.22,
+     "d": "2026-12-28",
+     "e": 0,
+     "n": "Cagney's Kitchen",
+     "p": 0
+    },
     {
      "a": 71.22,
      "d": "2026-12-26",
@@ -435,12 +442,26 @@
    "icon": "🎧",
    "cap": 284,
    "capSource": "bfbr-plan",
-   "spent": 271.81,
-   "solidSpent": 271.81,
+   "spent": 293.23,
+   "solidSpent": 293.23,
    "estSpent": 0,
-   "pendingSpent": 95.11,
+   "pendingSpent": 112.21,
    "note": "Combined envelope — $100 each",
    "charges": [
+    {
+     "a": 17.1,
+     "d": "2026-12-29",
+     "e": 0,
+     "n": "Amazon",
+     "p": 1
+    },
+    {
+     "a": 4.32,
+     "d": "2026-12-28",
+     "e": 0,
+     "n": "Steam",
+     "p": 0
+    },
     {
      "a": 0.65,
      "d": "2026-12-25",
@@ -573,9 +594,16 @@
   },
   {
    "name": "Gas & Fuel",
-   "val": "$566",
+   "val": "$591",
    "note": "BFBR plan $686",
    "charges": [
+    {
+     "a": 25.04,
+     "d": "2026-12-28",
+     "e": 0,
+     "n": "sam's mart",
+     "p": 1
+    },
     {
      "a": 33.98,
      "d": "2026-12-25",
@@ -692,7 +720,7 @@
   },
   {
    "name": "XMAS",
-   "val": "97%",
+   "val": "100%",
    "note": "of $3,200 December max",
    "charges": []
   }

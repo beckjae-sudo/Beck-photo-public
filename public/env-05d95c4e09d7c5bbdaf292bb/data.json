@@ -1,11 +1,11 @@
 {
  "monthLabel": "December 2026 — from BFBR (your filed batches + best-effort estimates)",
- "monthFraction": 0.935,
- "updatedLabel": "Filed through Dec 20 · 0 estimated · 3 waiting · updated Tue Dec 29, 10:57 AM",
+ "monthFraction": 0.968,
+ "updatedLabel": "Filed through Dec 30 · 0 estimated · 0 waiting · updated Wed Dec 30, 10:57 AM",
  "waiting": {
-  "amount": 884,
-  "count": 3,
-  "label": "Waiting on you: $884.00 / 3 charges — file them in BFBR and say “sync the wall”"
+  "amount": 0,
+  "count": 0,
+  "label": "Waiting on you: $0.00 / 0 charges — file them in BFBR and say “sync the wall”"
  },
  "sweep": {
   "medical": 250,
@@ -18,18 +18,32 @@
    "icon": "🛒",
    "cap": 2677,
    "capSource": "bfbr-plan",
-   "spent": 2880.39,
-   "solidSpent": 2880.39,
+   "spent": 2788.96,
+   "solidSpent": 2788.96,
    "estSpent": 0,
-   "pendingSpent": 310.92,
+   "pendingSpent": 175.69,
    "note": "Aldi-first; Food Lion list-only fill-ins",
    "charges": [
     {
-     "a": 43.8,
-     "d": "2026-12-28",
+     "a": 15.26,
+     "d": "2026-12-29",
+     "e": 0,
+     "n": "Publix",
+     "p": 1
+    },
+    {
+     "a": 7.12,
+     "d": "2026-12-29",
      "e": 0,
      "n": "Food Lion",
      "p": 1
+    },
+    {
+     "a": 43.8,
+     "d": "2026-12-29",
+     "e": 0,
+     "n": "Food Lion",
+     "p": 0
     },
     {
      "a": 189.42,
@@ -137,13 +151,6 @@
      "p": 1
     },
     {
-     "a": 33.41,
-     "d": "2026-12-15",
-     "e": 0,
-     "n": "Publix",
-     "p": 1
-    },
-    {
      "a": 80.4,
      "d": "2026-12-15",
      "e": 0,
@@ -172,13 +179,6 @@
      "p": 0
     },
     {
-     "a": 80.4,
-     "d": "2026-12-14",
-     "e": 0,
-     "n": "Food Lion",
-     "p": 1
-    },
-    {
      "a": 41.26,
      "d": "2026-12-14",
      "e": 0,
@@ -199,24 +199,31 @@
    "icon": "🍔",
    "cap": 987,
    "capSource": "bfbr-plan",
-   "spent": 740.69,
-   "solidSpent": 740.69,
+   "spent": 695.41,
+   "solidSpent": 695.41,
    "estSpent": 0,
-   "pendingSpent": 136.54,
+   "pendingSpent": 138.54,
    "note": "One planned family night a week + emergencies (incl. coffee + gas station runs)",
    "charges": [
+    {
+     "a": 8.72,
+     "d": "2026-12-29",
+     "e": 0,
+     "n": "Cook Out",
+     "p": 1
+    },
+    {
+     "a": 35.62,
+     "d": "2026-12-29",
+     "e": 0,
+     "n": "Jet's Pizza",
+     "p": 1
+    },
     {
      "a": 18.62,
      "d": "2026-12-28",
      "e": 0,
      "n": "Chick-fil-A",
-     "p": 0
-    },
-    {
-     "a": 42.21,
-     "d": "2026-12-28",
-     "e": 0,
-     "n": "Tony's Pizza",
      "p": 0
     },
     {
@@ -245,13 +252,6 @@
      "d": "2026-12-24",
      "e": 0,
      "n": "Kingsway Mini Mart",
-     "p": 1
-    },
-    {
-     "a": 18.62,
-     "d": "2026-12-22",
-     "e": 0,
-     "n": "Chick-fil-A",
      "p": 1
     },
     {
@@ -304,13 +304,6 @@
      "p": 0
     },
     {
-     "a": 3.49,
-     "d": "2026-12-20",
-     "e": 0,
-     "n": "Sc",
-     "p": 1
-    },
-    {
      "a": 38,
      "d": "2026-12-19",
      "e": 0,
@@ -347,10 +340,10 @@
     },
     {
      "a": 5.07,
-     "d": "2026-12-16",
+     "d": "2026-12-15",
      "e": 0,
      "n": "sam's mart",
-     "p": 0
+     "p": 1
     },
     {
      "a": 3.49,
@@ -360,18 +353,25 @@
      "p": 0
     },
     {
-     "a": 5.07,
-     "d": "2026-12-15",
+     "a": 20,
+     "d": "2026-12-14",
      "e": 0,
-     "n": "sam's mart",
-     "p": 1
+     "n": "Cash App",
+     "p": 0
     },
     {
-     "a": 16.74,
-     "d": "2026-12-15",
+     "a": 34.68,
+     "d": "2026-12-14",
      "e": 0,
      "n": "Chick-fil-A",
-     "p": 1
+     "p": 0
+    },
+    {
+     "a": 8,
+     "d": "2026-12-14",
+     "e": 0,
+     "n": "Ara Campbellu Conc",
+     "p": 0
     }
    ]
   },
@@ -380,32 +380,25 @@
    "icon": "🍽️",
    "cap": 210,
    "capSource": "bfbr-plan",
-   "spent": 341,
-   "solidSpent": 341,
+   "spent": 272.78,
+   "solidSpent": 272.78,
    "estSpent": 0,
-   "pendingSpent": 147.47,
+   "pendingSpent": 37.04,
    "note": "Real sit-down meals — protected from fast-food creep",
    "charges": [
+    {
+     "a": 42.21,
+     "d": "2026-12-28",
+     "e": 0,
+     "n": "Tony's Pizza",
+     "p": 0
+    },
     {
      "a": 91.22,
      "d": "2026-12-28",
      "e": 0,
      "n": "Cagney's Kitchen",
      "p": 0
-    },
-    {
-     "a": 71.22,
-     "d": "2026-12-26",
-     "e": 0,
-     "n": "Cagney's Kitchen",
-     "p": 1
-    },
-    {
-     "a": 39.21,
-     "d": "2026-12-22",
-     "e": 0,
-     "n": "Tony's Pizza",
-     "p": 1
     },
     {
      "a": 37.04,
@@ -442,8 +435,8 @@
    "icon": "🎧",
    "cap": 284,
    "capSource": "bfbr-plan",
-   "spent": 293.23,
-   "solidSpent": 293.23,
+   "spent": 261.16,
+   "solidSpent": 261.16,
    "estSpent": 0,
    "pendingSpent": 112.21,
    "note": "Combined envelope — $100 each",
@@ -454,13 +447,6 @@
      "e": 0,
      "n": "Amazon",
      "p": 1
-    },
-    {
-     "a": 4.32,
-     "d": "2026-12-28",
-     "e": 0,
-     "n": "Steam",
-     "p": 0
     },
     {
      "a": 0.65,
@@ -527,20 +513,6 @@
     },
     {
      "a": 15.14,
-     "d": "2026-12-17",
-     "e": 0,
-     "n": "Amazon",
-     "p": 0
-    },
-    {
-     "a": 12.61,
-     "d": "2026-12-17",
-     "e": 0,
-     "n": "Amazon",
-     "p": 0
-    },
-    {
-     "a": 15.14,
      "d": "2026-12-16",
      "e": 0,
      "n": "Amazon",
@@ -594,7 +566,7 @@
   },
   {
    "name": "Gas & Fuel",
-   "val": "$591",
+   "val": "$553",
    "note": "BFBR plan $686",
    "charges": [
     {
@@ -652,13 +624,6 @@
      "e": 0,
      "n": "Circle K",
      "p": 1
-    },
-    {
-     "a": 38.41,
-     "d": "2026-12-16",
-     "e": 0,
-     "n": "sam's mart",
-     "p": 0
     },
     {
      "a": 38.41,
@@ -720,7 +685,7 @@
   },
   {
    "name": "XMAS",
-   "val": "100%",
+   "val": "98%",
    "note": "of $3,200 December max",
    "charges": []
   }

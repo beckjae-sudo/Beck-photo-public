@@ -1,7 +1,7 @@
 {
  "monthLabel": "December 2026 — from BFBR (your filed batches + best-effort estimates)",
- "monthFraction": 0.968,
- "updatedLabel": "Filed through Dec 30 · 0 estimated · 0 waiting · updated Wed Dec 30, 11:15 AM",
+ "monthFraction": 1.0,
+ "updatedLabel": "Filed through Dec 31 · 0 estimated · 0 waiting · updated Thu Dec 31, 1:35 PM",
  "waiting": {
   "amount": 0,
   "count": 0,
@@ -18,22 +18,29 @@
    "icon": "🛒",
    "cap": 2677,
    "capSource": "bfbr-plan",
-   "spent": 2788.96,
-   "solidSpent": 2788.96,
+   "spent": 2758.91,
+   "solidSpent": 2758.91,
    "estSpent": 0,
-   "pendingSpent": 175.69,
+   "pendingSpent": 156.01,
    "note": "Aldi-first; Food Lion list-only fill-ins",
    "charges": [
     {
      "a": 15.26,
-     "d": "2026-12-29",
+     "d": "2026-12-30",
      "e": 0,
      "n": "Publix",
-     "p": 1
+     "p": 0
     },
     {
      "a": 7.12,
-     "d": "2026-12-29",
+     "d": "2026-12-30",
+     "e": 0,
+     "n": "Food Lion",
+     "p": 0
+    },
+    {
+     "a": 32.85,
+     "d": "2026-12-30",
      "e": 0,
      "n": "Food Lion",
      "p": 1
@@ -88,6 +95,13 @@
      "p": 0
     },
     {
+     "a": 30.15,
+     "d": "2026-12-21",
+     "e": 0,
+     "n": "Dollar Tree",
+     "p": 0
+    },
+    {
      "a": 45.3,
      "d": "2026-12-21",
      "e": 0,
@@ -123,24 +137,10 @@
      "p": 0
     },
     {
-     "a": 30.15,
-     "d": "2026-12-18",
-     "e": 0,
-     "n": "Dollar Tree",
-     "p": 1
-    },
-    {
      "a": 33.41,
      "d": "2026-12-16",
      "e": 0,
      "n": "Publix",
-     "p": 0
-    },
-    {
-     "a": 62.9,
-     "d": "2026-12-16",
-     "e": 0,
-     "n": "Harris Teeter Supermarkets",
      "p": 0
     },
     {
@@ -199,12 +199,19 @@
    "icon": "🍔",
    "cap": 987,
    "capSource": "bfbr-plan",
-   "spent": 695.41,
-   "solidSpent": 695.41,
+   "spent": 694.22,
+   "solidSpent": 694.22,
    "estSpent": 0,
-   "pendingSpent": 138.54,
+   "pendingSpent": 137.35,
    "note": "One planned family night a week + emergencies (incl. coffee + gas station runs)",
    "charges": [
+    {
+     "a": 3.17,
+     "d": "2026-12-30",
+     "e": 0,
+     "n": "Chick-fil-A",
+     "p": 1
+    },
     {
      "a": 8.72,
      "d": "2026-12-29",
@@ -318,13 +325,6 @@
      "p": 1
     },
     {
-     "a": 4.36,
-     "d": "2026-12-18",
-     "e": 0,
-     "n": "Circle K",
-     "p": 1
-    },
-    {
      "a": 2.94,
      "d": "2026-12-18",
      "e": 0,
@@ -380,12 +380,19 @@
    "icon": "🍽️",
    "cap": 210,
    "capSource": "bfbr-plan",
-   "spent": 272.78,
-   "solidSpent": 272.78,
+   "spent": 425.24,
+   "solidSpent": 425.24,
    "estSpent": 0,
-   "pendingSpent": 37.04,
+   "pendingSpent": 189.5,
    "note": "Real sit-down meals — protected from fast-food creep",
    "charges": [
+    {
+     "a": 189.5,
+     "d": "2026-12-30",
+     "e": 0,
+     "n": "Kabuto Japanese Steak House",
+     "p": 1
+    },
     {
      "a": 42.21,
      "d": "2026-12-28",
@@ -408,13 +415,6 @@
      "p": 0
     },
     {
-     "a": 37.04,
-     "d": "2026-12-18",
-     "e": 0,
-     "n": "LongHorn Steakhouse",
-     "p": 1
-    },
-    {
      "a": 40.15,
      "d": "2026-12-07",
      "e": 0,
@@ -435,8 +435,8 @@
    "icon": "🎧",
    "cap": 284,
    "capSource": "bfbr-plan",
-   "spent": 261.16,
-   "solidSpent": 261.16,
+   "spent": 184.35,
+   "solidSpent": 184.35,
    "estSpent": 0,
    "pendingSpent": 112.21,
    "note": "Combined envelope — $100 each",
@@ -468,34 +468,6 @@
      "e": 0,
      "n": "Steam",
      "p": 1
-    },
-    {
-     "a": 12.29,
-     "d": "2026-12-21",
-     "e": 0,
-     "n": "U.S. Post Office",
-     "p": 0
-    },
-    {
-     "a": 27.89,
-     "d": "2026-12-21",
-     "e": 0,
-     "n": "Amazon",
-     "p": 0
-    },
-    {
-     "a": 6.48,
-     "d": "2026-12-21",
-     "e": 0,
-     "n": "Amazon",
-     "p": 0
-    },
-    {
-     "a": 30.15,
-     "d": "2026-12-21",
-     "e": 0,
-     "n": "Dollar Tree",
-     "p": 0
     },
     {
      "a": 2,
@@ -535,15 +507,15 @@
    "note": "BFBR plan $131",
    "charges": [
     {
-     "a": 3.24,
-     "d": "2026-12-19",
+     "a": 27.89,
+     "d": "2026-12-21",
      "e": 0,
      "n": "Amazon",
-     "p": 1
+     "p": 0
     },
     {
-     "a": 27.89,
-     "d": "2026-12-16",
+     "a": 3.24,
+     "d": "2026-12-19",
      "e": 0,
      "n": "Amazon",
      "p": 1
@@ -566,9 +538,16 @@
   },
   {
    "name": "Gas & Fuel",
-   "val": "$553",
+   "val": "$555",
    "note": "BFBR plan $686",
    "charges": [
+    {
+     "a": 51.27,
+     "d": "2026-12-30",
+     "e": 0,
+     "n": "Circle K",
+     "p": 1
+    },
     {
      "a": 25.04,
      "d": "2026-12-28",
@@ -616,13 +595,6 @@
      "d": "2026-12-21",
      "e": 0,
      "n": "Shell",
-     "p": 1
-    },
-    {
-     "a": 49.19,
-     "d": "2026-12-18",
-     "e": 0,
-     "n": "Circle K",
      "p": 1
     },
     {
@@ -685,7 +657,7 @@
   },
   {
    "name": "XMAS",
-   "val": "98%",
+   "val": "91%",
    "note": "of $3,200 December max",
    "charges": []
   }

@@ -1,7 +1,7 @@
 {
- "monthLabel": "December 2026 — from BFBR (your filed batches + best-effort estimates)",
- "monthFraction": 1.0,
- "updatedLabel": "Filed through Dec 31 · 0 estimated · 0 waiting · updated Thu Dec 31, 1:35 PM",
+ "monthLabel": "January 2027 — from BFBR (your filed batches + best-effort estimates)",
+ "monthFraction": 0.065,
+ "updatedLabel": "Filed through Jan 2 · 0 estimated · 0 waiting · updated Sat Jan 2, 1:16 PM",
  "waiting": {
   "amount": 0,
   "count": 0,
@@ -18,360 +18,30 @@
    "icon": "🛒",
    "cap": 2677,
    "capSource": "bfbr-plan",
-   "spent": 2758.91,
-   "solidSpent": 2758.91,
+   "spent": 0,
+   "solidSpent": 0,
    "estSpent": 0,
-   "pendingSpent": 156.01,
+   "pendingSpent": 0,
    "note": "Aldi-first; Food Lion list-only fill-ins",
-   "charges": [
-    {
-     "a": 15.26,
-     "d": "2026-12-30",
-     "e": 0,
-     "n": "Publix",
-     "p": 0
-    },
-    {
-     "a": 7.12,
-     "d": "2026-12-30",
-     "e": 0,
-     "n": "Food Lion",
-     "p": 0
-    },
-    {
-     "a": 32.85,
-     "d": "2026-12-30",
-     "e": 0,
-     "n": "Food Lion",
-     "p": 1
-    },
-    {
-     "a": 43.8,
-     "d": "2026-12-29",
-     "e": 0,
-     "n": "Food Lion",
-     "p": 0
-    },
-    {
-     "a": 189.42,
-     "d": "2026-12-28",
-     "e": 0,
-     "n": "Food Lion",
-     "p": 0
-    },
-    {
-     "a": 26.62,
-     "d": "2026-12-23",
-     "e": 0,
-     "n": "Publix",
-     "p": 0
-    },
-    {
-     "a": 101.62,
-     "d": "2026-12-23",
-     "e": 0,
-     "n": "Publix",
-     "p": 0
-    },
-    {
-     "a": 60.26,
-     "d": "2026-12-23",
-     "e": 0,
-     "n": "Walmart",
-     "p": 1
-    },
-    {
-     "a": 61.62,
-     "d": "2026-12-21",
-     "e": 0,
-     "n": "Publix",
-     "p": 0
-    },
-    {
-     "a": 155.77,
-     "d": "2026-12-21",
-     "e": 0,
-     "n": "Food Lion",
-     "p": 0
-    },
-    {
-     "a": 30.15,
-     "d": "2026-12-21",
-     "e": 0,
-     "n": "Dollar Tree",
-     "p": 0
-    },
-    {
-     "a": 45.3,
-     "d": "2026-12-21",
-     "e": 0,
-     "n": "Food Lion",
-     "p": 0
-    },
-    {
-     "a": 167.83,
-     "d": "2026-12-21",
-     "e": 0,
-     "n": "Aldi",
-     "p": 0
-    },
-    {
-     "a": 1.94,
-     "d": "2026-12-21",
-     "e": 0,
-     "n": "Publix",
-     "p": 0
-    },
-    {
-     "a": 46.39,
-     "d": "2026-12-21",
-     "e": 0,
-     "n": "Food Lion",
-     "p": 0
-    },
-    {
-     "a": 89.17,
-     "d": "2026-12-18",
-     "e": 0,
-     "n": "Publix",
-     "p": 0
-    },
-    {
-     "a": 33.41,
-     "d": "2026-12-16",
-     "e": 0,
-     "n": "Publix",
-     "p": 0
-    },
-    {
-     "a": 62.9,
-     "d": "2026-12-15",
-     "e": 0,
-     "n": "Harris Teeter Supermarkets",
-     "p": 1
-    },
-    {
-     "a": 80.4,
-     "d": "2026-12-15",
-     "e": 0,
-     "n": "Food Lion",
-     "p": 0
-    },
-    {
-     "a": 10.27,
-     "d": "2026-12-14",
-     "e": 0,
-     "n": "Food Lion",
-     "p": 0
-    },
-    {
-     "a": 199.3,
-     "d": "2026-12-14",
-     "e": 0,
-     "n": "Aldi",
-     "p": 0
-    },
-    {
-     "a": 20.54,
-     "d": "2026-12-14",
-     "e": 0,
-     "n": "Food Lion",
-     "p": 0
-    },
-    {
-     "a": 41.26,
-     "d": "2026-12-14",
-     "e": 0,
-     "n": "Publix",
-     "p": 0
-    },
-    {
-     "a": 187.11,
-     "d": "2026-12-14",
-     "e": 0,
-     "n": "Food Lion",
-     "p": 0
-    }
-   ]
+   "charges": []
   },
   {
    "name": "Fast Food",
    "icon": "🍔",
    "cap": 987,
    "capSource": "bfbr-plan",
-   "spent": 694.22,
-   "solidSpent": 694.22,
+   "spent": 26.85,
+   "solidSpent": 26.85,
    "estSpent": 0,
-   "pendingSpent": 137.35,
+   "pendingSpent": 26.85,
    "note": "One planned family night a week + emergencies (incl. coffee + gas station runs)",
    "charges": [
     {
-     "a": 3.17,
-     "d": "2026-12-30",
+     "a": 26.85,
+     "d": "2027-01-01",
      "e": 0,
-     "n": "Chick-fil-A",
+     "n": "Hardee's",
      "p": 1
-    },
-    {
-     "a": 8.72,
-     "d": "2026-12-29",
-     "e": 0,
-     "n": "Cook Out",
-     "p": 1
-    },
-    {
-     "a": 35.62,
-     "d": "2026-12-29",
-     "e": 0,
-     "n": "Jet's Pizza",
-     "p": 1
-    },
-    {
-     "a": 18.62,
-     "d": "2026-12-28",
-     "e": 0,
-     "n": "Chick-fil-A",
-     "p": 0
-    },
-    {
-     "a": 10.63,
-     "d": "2026-12-28",
-     "e": 0,
-     "n": "Chick-fil-A",
-     "p": 0
-    },
-    {
-     "a": 5.76,
-     "d": "2026-12-26",
-     "e": 0,
-     "n": "Shell",
-     "p": 1
-    },
-    {
-     "a": 11.77,
-     "d": "2026-12-24",
-     "e": 0,
-     "n": "Auntie Anne's",
-     "p": 1
-    },
-    {
-     "a": 12.8,
-     "d": "2026-12-24",
-     "e": 0,
-     "n": "Kingsway Mini Mart",
-     "p": 1
-    },
-    {
-     "a": 3.49,
-     "d": "2026-12-22",
-     "e": 0,
-     "n": "Sc 10038 Charlotte",
-     "p": 0
-    },
-    {
-     "a": 12.23,
-     "d": "2026-12-22",
-     "e": 0,
-     "n": "McDonald's",
-     "p": 0
-    },
-    {
-     "a": 38,
-     "d": "2026-12-21",
-     "e": 0,
-     "n": "INTERNET DEBIT TRANSFER CREDIT TO DD ****2903",
-     "p": 0
-    },
-    {
-     "a": 10.55,
-     "d": "2026-12-21",
-     "e": 0,
-     "n": "Shell",
-     "p": 1
-    },
-    {
-     "a": 4.36,
-     "d": "2026-12-21",
-     "e": 0,
-     "n": "Circle K",
-     "p": 0
-    },
-    {
-     "a": 9.1,
-     "d": "2026-12-21",
-     "e": 0,
-     "n": "Chick-fil-A",
-     "p": 0
-    },
-    {
-     "a": 79.11,
-     "d": "2026-12-21",
-     "e": 0,
-     "n": "Freddy's Frozen Custard & Steakburgers",
-     "p": 0
-    },
-    {
-     "a": 38,
-     "d": "2026-12-19",
-     "e": 0,
-     "n": "CREDIT TO DD ****2903",
-     "p": 1
-    },
-    {
-     "a": 5.89,
-     "d": "2026-12-19",
-     "e": 0,
-     "n": "Marathon",
-     "p": 1
-    },
-    {
-     "a": 2.94,
-     "d": "2026-12-18",
-     "e": 0,
-     "n": "Chick-fil-A",
-     "p": 0
-    },
-    {
-     "a": 16.74,
-     "d": "2026-12-17",
-     "e": 0,
-     "n": "Chick-fil-A",
-     "p": 0
-    },
-    {
-     "a": 5.07,
-     "d": "2026-12-15",
-     "e": 0,
-     "n": "sam's mart",
-     "p": 1
-    },
-    {
-     "a": 3.49,
-     "d": "2026-12-15",
-     "e": 0,
-     "n": "Sc 10038 Charlotte",
-     "p": 0
-    },
-    {
-     "a": 20,
-     "d": "2026-12-14",
-     "e": 0,
-     "n": "Cash App",
-     "p": 0
-    },
-    {
-     "a": 34.68,
-     "d": "2026-12-14",
-     "e": 0,
-     "n": "Chick-fil-A",
-     "p": 0
-    },
-    {
-     "a": 8,
-     "d": "2026-12-14",
-     "e": 0,
-     "n": "Ara Campbellu Conc",
-     "p": 0
     }
    ]
   },
@@ -380,285 +50,37 @@
    "icon": "🍽️",
    "cap": 210,
    "capSource": "bfbr-plan",
-   "spent": 425.24,
-   "solidSpent": 425.24,
+   "spent": 0,
+   "solidSpent": 0,
    "estSpent": 0,
-   "pendingSpent": 189.5,
+   "pendingSpent": 0,
    "note": "Real sit-down meals — protected from fast-food creep",
-   "charges": [
-    {
-     "a": 189.5,
-     "d": "2026-12-30",
-     "e": 0,
-     "n": "Kabuto Japanese Steak House",
-     "p": 1
-    },
-    {
-     "a": 42.21,
-     "d": "2026-12-28",
-     "e": 0,
-     "n": "Tony's Pizza",
-     "p": 0
-    },
-    {
-     "a": 91.22,
-     "d": "2026-12-28",
-     "e": 0,
-     "n": "Cagney's Kitchen",
-     "p": 0
-    },
-    {
-     "a": 37.04,
-     "d": "2026-12-21",
-     "e": 0,
-     "n": "LongHorn Steakhouse",
-     "p": 0
-    },
-    {
-     "a": 40.15,
-     "d": "2026-12-07",
-     "e": 0,
-     "n": "Texas Roadhouse",
-     "p": 0
-    },
-    {
-     "a": 25.12,
-     "d": "2026-12-07",
-     "e": 0,
-     "n": "Jet's Pizza",
-     "p": 0
-    }
-   ]
+   "charges": []
   },
   {
    "name": "Fun Money",
    "icon": "🎧",
    "cap": 284,
    "capSource": "bfbr-plan",
-   "spent": 184.35,
-   "solidSpent": 184.35,
+   "spent": 0,
+   "solidSpent": 0,
    "estSpent": 0,
-   "pendingSpent": 112.21,
+   "pendingSpent": 0,
    "note": "Combined envelope — $100 each",
-   "charges": [
-    {
-     "a": 17.1,
-     "d": "2026-12-29",
-     "e": 0,
-     "n": "Amazon",
-     "p": 1
-    },
-    {
-     "a": 0.65,
-     "d": "2026-12-25",
-     "e": 0,
-     "n": "Cloudflare",
-     "p": 1
-    },
-    {
-     "a": 55,
-     "d": "2026-12-23",
-     "e": 0,
-     "n": "Best Buy",
-     "p": 0
-    },
-    {
-     "a": 4.32,
-     "d": "2026-12-22",
-     "e": 0,
-     "n": "Steam",
-     "p": 1
-    },
-    {
-     "a": 2,
-     "d": "2026-12-21",
-     "e": 0,
-     "n": "The Verge",
-     "p": 0
-    },
-    {
-     "a": 75,
-     "d": "2026-12-19",
-     "e": 0,
-     "n": "Venmo",
-     "p": 1
-    },
-    {
-     "a": 15.14,
-     "d": "2026-12-16",
-     "e": 0,
-     "n": "Amazon",
-     "p": 1
-    },
-    {
-     "a": 15.14,
-     "d": "2026-12-02",
-     "e": 0,
-     "n": "Amazon",
-     "p": 0
-    }
-   ]
+   "charges": []
   }
  ],
  "trackers": [
   {
    "name": "Entertainment",
-   "val": "$150",
+   "val": "$0",
    "note": "BFBR plan $131",
-   "charges": [
-    {
-     "a": 27.89,
-     "d": "2026-12-21",
-     "e": 0,
-     "n": "Amazon",
-     "p": 0
-    },
-    {
-     "a": 3.24,
-     "d": "2026-12-19",
-     "e": 0,
-     "n": "Amazon",
-     "p": 1
-    },
-    {
-     "a": 43.4,
-     "d": "2026-12-14",
-     "e": 0,
-     "n": "ATM Withdrawal",
-     "p": 0
-    },
-    {
-     "a": 75.5,
-     "d": "2026-12-14",
-     "e": 0,
-     "n": "AMC Theatres",
-     "p": 0
-    }
-   ]
+   "charges": []
   },
   {
    "name": "Gas & Fuel",
-   "val": "$555",
+   "val": "$0",
    "note": "BFBR plan $686",
-   "charges": [
-    {
-     "a": 51.27,
-     "d": "2026-12-30",
-     "e": 0,
-     "n": "Circle K",
-     "p": 1
-    },
-    {
-     "a": 25.04,
-     "d": "2026-12-28",
-     "e": 0,
-     "n": "sam's mart",
-     "p": 1
-    },
-    {
-     "a": 33.98,
-     "d": "2026-12-25",
-     "e": 0,
-     "n": "Circle K",
-     "p": 1
-    },
-    {
-     "a": 52.91,
-     "d": "2026-12-24",
-     "e": 0,
-     "n": "Kingsway Mini Ma",
-     "p": 1
-    },
-    {
-     "a": 20.07,
-     "d": "2026-12-22",
-     "e": 0,
-     "n": "Shell",
-     "p": 1
-    },
-    {
-     "a": 25,
-     "d": "2026-12-21",
-     "e": 0,
-     "n": "INTERNET DEBIT TRANSFER CREDIT TO DD ****8698",
-     "p": 0
-    },
-    {
-     "a": 49.19,
-     "d": "2026-12-21",
-     "e": 0,
-     "n": "Circle K",
-     "p": 0
-    },
-    {
-     "a": 33.86,
-     "d": "2026-12-21",
-     "e": 0,
-     "n": "Shell",
-     "p": 1
-    },
-    {
-     "a": 38.41,
-     "d": "2026-12-15",
-     "e": 0,
-     "n": "sam's mart",
-     "p": 1
-    },
-    {
-     "a": 20,
-     "d": "2026-12-14",
-     "e": 0,
-     "n": "INTERNET DEBIT TRANSFER CREDIT TO DD ****2903",
-     "p": 0
-    },
-    {
-     "a": 53.17,
-     "d": "2026-12-14",
-     "e": 0,
-     "n": "Quality Mart",
-     "p": 0
-    },
-    {
-     "a": 57.92,
-     "d": "2026-12-14",
-     "e": 0,
-     "n": "BP",
-     "p": 0
-    },
-    {
-     "a": 21.98,
-     "d": "2026-12-14",
-     "e": 0,
-     "n": "BP",
-     "p": 0
-    },
-    {
-     "a": 21.34,
-     "d": "2026-12-08",
-     "e": 0,
-     "n": "BP",
-     "p": 0
-    },
-    {
-     "a": 30.85,
-     "d": "2026-12-07",
-     "e": 0,
-     "n": "Circle K",
-     "p": 0
-    },
-    {
-     "a": 19.64,
-     "d": "2026-12-07",
-     "e": 0,
-     "n": "BP",
-     "p": 0
-    }
-   ]
-  },
-  {
-   "name": "XMAS",
-   "val": "91%",
-   "note": "of $3,200 December max",
    "charges": []
   }
  ]
